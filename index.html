@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORAZELA — Fesyen Wanita & Si Kecil</title>
+<meta name="description" content="CORAZELA: baju wanita, beg tangan, kasut wanita dan baju kanak-kanak. Penghantaran ke seluruh Malaysia.">
+<meta property="og:title" content="CORAZELA — Fesyen Wanita & Si Kecil">
+<meta property="og:description" content="Baju wanita, beg, kasut & baju budak. Hantar seluruh Malaysia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b2a4a'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23f6e7df' font-family='Georgia'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">Penghantaran PERCUMA untuk pesanan RM150 ke atas · Hantar seluruh Malaysia</div>
+
+<header class="nav">
+  <a href="#/" class="logo">CORAZELA</a>
+  <nav class="links">
+    <a href="#/kategori/wanita">Baju Wanita</a>
+    <a href="#/kategori/beg">Beg</a>
+    <a href="#/kategori/kasut">Kasut</a>
+    <a href="#/kategori/kanak">Kanak-kanak</a>
+  </nav>
+  <a href="#/troli" class="cart-btn" aria-label="Troli">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span id="cart-count">0</span>
+  </a>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <div class="f-grid">
+    <div>
+      <div class="logo">CORAZELA</div>
+      <p>Fesyen wanita & si kecil, dipilih dengan teliti dan dihantar terus ke pintu rumah anda.</p>
+      <p class="meaning"><i>Corazela</i> — dari kata Sepanyol <i>corazón</i>, "hati". Setiap helai dipilih dengan sepenuh hati.</p>
+    </div>
+    <div>
+      <h4>Kedai</h4>
+      <a href="#/kategori/wanita">Baju Wanita</a><a href="#/kategori/beg">Beg Tangan</a>
+      <a href="#/kategori/kasut">Kasut Wanita</a><a href="#/kategori/kanak">Baju Kanak-kanak</a>
+    </div>
+    <div>
+      <h4>Bantuan</h4>
+      <a href="#/info/penghantaran">Penghantaran</a><a href="#/info/pemulangan">Pemulangan & Tukar</a>
+      <a href="#/info/soalan">Soalan Lazim</a><a id="wa-footer" href="#">WhatsApp Kami</a>
+    </div>
+  </div>
+  <p class="copy">© <span id="yr"></span> CORAZELA. Hak cipta terpelihara.</p>
+</footer>
+
+<a id="wa-float" class="wa-float" href="#" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1Z"/></svg>
+</a>
+<div id="toast" class="toast"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

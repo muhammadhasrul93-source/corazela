@@ -1,0 +1,16 @@
+// ===== TETAPAN KEDAI CORAZELA — ubah di sini sahaja =====
+window.CORAZELA = {
+  storeName: "CORAZELA",
+  tagline: "Fesyen Wanita & Si Kecil",
+  // Nombor WhatsApp untuk terima pesanan (format 60xxxxxxxxx, tanpa + atau -)
+  whatsapp: "",
+  currency: "RM",
+  // Caj penghantaran (RM)
+  shipping: { semenanjung: 8, sabahSarawak: 15, freeAbove: 150 },
+  // URL Web App Apps Script (automation/corazela-checkout.gs) untuk bayaran Stripe.
+  // Kosong = pesanan dihantar melalui WhatsApp sahaja.
+  checkoutUrl: "",
+  // Pilihan: URL Google Apps Script untuk simpan pesanan ke Google Sheet (kosongkan jika tiada)
+  orderWebhook: "",
+  deliveryNote: "Anggaran sampai 7–15 hari bekerja.",
+};

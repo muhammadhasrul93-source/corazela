@@ -1,0 +1,166 @@
+/**
+ * CORAZELA — Stripe Checkout melalui Google Apps Script
+ *
+ * PASANG (sekali sahaja):
+ *  1. Buat Google Sheet baharu "CORAZELA Pesanan" > Extensions > Apps Script > tampal fail ini.
+ *  2. Project Settings > Script Properties, tambah:
+ *       STRIPE_SK    = restricted key Stripe (rk_live_...) dengan kebenaran
+ *                      "Checkout Sessions: Write" sahaja. (Dashboard > Developers > API keys > Create restricted key)
+ *       SITE_URL     = https://corazela.my/        (alamat kedai, berakhir dengan /)
+ *       OWNER_EMAIL  = emel untuk terima notifikasi pesanan
+ *     (pilihan) TG_TOKEN + TG_CHAT = hantar notifikasi ke Telegram
+ *  3. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
+ *  4. Salin URL ".../exec" ke config.js -> checkoutUrl.
+ *
+ * KESELAMATAN: harga diambil dari products.json di laman sebenar (SITE_URL), bukan dari pelayar
+ * pelanggan. Status "PAID" hanya ditanda selepas Stripe sendiri mengesahkan payment_status=paid.
+ */
+
+var SHIP = { semenanjung: 8, sabahSarawak: 15, freeAbove: 150 };   // mesti sama dengan config.js
+var EAST = ['Sabah', 'Sarawak', 'W.P. Labuan'];
+var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang',
+  'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
+var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota'];
+
+function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function clip_(s, n) { return String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim().slice(0, n); }
+
+function sheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Pesanan') || ss.insertSheet('Pesanan');
+  if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function stripe_(method, path, params) {
+  var opt = { method: method, headers: { Authorization: 'Bearer ' + prop_('STRIPE_SK') }, muteHttpExceptions: true };
+  if (params) opt.payload = params;
+  var res = UrlFetchApp.fetch('https://api.stripe.com/v1' + path, opt);
+  var out = JSON.parse(res.getContentText());
+  if (res.getResponseCode() >= 300) throw new Error((out.error && out.error.message) || 'Stripe error');
+  return out;
+}
+
+function catalog_() {
+  var cache = CacheService.getScriptCache(), c = cache.get('catalog');
+  if (c) return JSON.parse(c);
+  var d = JSON.parse(UrlFetchApp.fetch(prop_('SITE_URL') + 'products.json').getContentText());
+  var map = {};
+  d.products.forEach(function (p) { map[p.id] = p; });
+  try { cache.put('catalog', JSON.stringify(map), 300); } catch (e) {}
+  return map;
+}
+
+/** Pelanggan tekan "Bayar" -> cipta Stripe Checkout Session */
+function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents);
+    var cu = body.customer || {}, items = body.items || [];
+    if (!items.length || items.length > 30) return json_({ error: 'Troli kosong.' });
+    if (!cu.nama || !cu.tel || !cu.alamat || !/^\d{5}$/.test(cu.poskod || '') || NEGERI.indexOf(cu.negeri) < 0)
+      return json_({ error: 'Sila lengkapkan maklumat penghantaran.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cu.email || '')) return json_({ error: 'Emel tidak sah.' });
+
+    var cat = catalog_(), p = {}, sub = 0, desc = [], i = 0;
+    items.forEach(function (it) {
+      var prod = cat[it.id];
+      var qty = Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1));
+      if (!prod) throw new Error('Produk tidak lagi dijual: ' + it.id);
+      var opts = Object.keys(it.opts || {}).map(function (k) { return clip_(k, 20) + ': ' + clip_(it.opts[k], 30); }).join(', ');
+      var cents = Math.round(prod.price * 100);
+      sub += cents * qty;
+      p['line_items[' + i + '][quantity]'] = qty;
+      p['line_items[' + i + '][price_data][currency]'] = 'myr';
+      p['line_items[' + i + '][price_data][unit_amount]'] = cents;
+      p['line_items[' + i + '][price_data][product_data][name]'] = prod.name + (opts ? ' (' + opts + ')' : '');
+      if (prod.img) p['line_items[' + i + '][price_data][product_data][images][0]'] = prod.img;
+      desc.push(prod.name + (opts ? ' [' + opts + ']' : '') + ' x' + qty);
+      i++;
+    });
+    var ship = sub >= SHIP.freeAbove * 100 ? 0 : (EAST.indexOf(cu.negeri) >= 0 ? SHIP.sabahSarawak : SHIP.semenanjung) * 100;
+    if (ship) {
+      p['line_items[' + i + '][quantity]'] = 1;
+      p['line_items[' + i + '][price_data][currency]'] = 'myr';
+      p['line_items[' + i + '][price_data][unit_amount]'] = ship;
+      p['line_items[' + i + '][price_data][product_data][name]'] = 'Penghantaran (' + cu.negeri + ')';
+    }
+
+    var id = 'CZL' + Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyMMdd') +
+      Utilities.getUuid().slice(0, 4).toUpperCase();
+    var site = prop_('SITE_URL');
+    var addr = clip_(cu.alamat, 200) + ', ' + cu.poskod + ' ' + clip_(cu.bandar, 60) + ', ' + cu.negeri;
+
+    p.mode = 'payment';
+    p.customer_email = clip_(cu.email, 120);
+    p.client_reference_id = id;
+    p.success_url = site + '?sid={CHECKOUT_SESSION_ID}#/berjaya';
+    p.cancel_url = site + '#/troli';
+    p['metadata[order_id]'] = id;
+    p['metadata[phone]'] = clip_(cu.tel, 30);
+    p['metadata[address]'] = clip_(addr, 450);
+    p['payment_intent_data[description]'] = 'CORAZELA ' + id;
+    p['payment_intent_data[shipping][name]'] = clip_(cu.nama, 100);
+    p['payment_intent_data[shipping][phone]'] = clip_(cu.tel, 30);
+    p['payment_intent_data[shipping][address][line1]'] = clip_(cu.alamat, 200);
+    p['payment_intent_data[shipping][address][postal_code]'] = cu.poskod;
+    p['payment_intent_data[shipping][address][city]'] = clip_(cu.bandar, 60);
+    p['payment_intent_data[shipping][address][state]'] = cu.negeri;
+    p['payment_intent_data[shipping][address][country]'] = 'MY';
+
+    var s = stripe_('post', '/checkout/sessions', p);
+    sheet_().appendRow([new Date(), id, 'PENDING', clip_(cu.nama, 100), "'" + clip_(cu.tel, 30), clip_(cu.email, 120),
+      addr, desc.join('\n'), (sub + ship) / 100, s.id, clip_(cu.nota, 200)]);
+    return json_({ url: s.url, id: id });
+  } catch (err) {
+    return json_({ error: String(err.message || err) });
+  }
+}
+
+/** Pelanggan kembali dari Stripe -> sahkan bayaran dengan Stripe sendiri */
+function doGet(e) {
+  var sid = (e.parameter && e.parameter.sid) || '';
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) return json_({ paid: false });
+  try {
+    var s = stripe_('get', '/checkout/sessions/' + sid);
+    var paid = s.payment_status === 'paid';
+    if (paid) markPaid_(s);
+    return json_({ paid: paid, order: s.client_reference_id });
+  } catch (err) {
+    return json_({ paid: false, error: String(err.message || err) });
+  }
+}
+
+function markPaid_(s) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = sheet_(), data = sh.getDataRange().getValues();
+    for (var r = 1; r < data.length; r++) {
+      if (data[r][9] !== s.id) continue;
+      if (data[r][2] === 'PAID') return;              // dah diproses
+      sh.getRange(r + 1, 3).setValue('PAID');
+      var row = data[r];
+      var msg = 'Pesanan baharu DIBAYAR: ' + row[1] + '\n\n' + row[7] + '\n\nJumlah: RM ' + Number(row[8]).toFixed(2) +
+        '\nNama: ' + row[3] + '\nTel: ' + String(row[4]).replace(/^'/, '') + '\nAlamat: ' + row[6] +
+        (row[10] ? '\nNota: ' + row[10] : '') + '\n\nLangkah: buat pesanan di CJ dengan alamat ini, kemudian hantar tracking kepada pelanggan.';
+      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), '🛍️ CORAZELA ' + row[1] + ' — RM ' + Number(row[8]).toFixed(2), msg);
+      if (prop_('TG_TOKEN') && prop_('TG_CHAT')) {
+        UrlFetchApp.fetch('https://api.telegram.org/bot' + prop_('TG_TOKEN') + '/sendMessage',
+          { method: 'post', payload: { chat_id: prop_('TG_CHAT'), text: msg }, muteHttpExceptions: true });
+      }
+      return;
+    }
+  } finally { lock.releaseLock(); }
+}
+
+/**
+ * Jaring keselamatan: pelanggan yang bayar tapi tutup tab sebelum kembali ke laman.
+ * Pasang trigger masa (Triggers > Add > checkPending > Time-driven > setiap 15 minit).
+ */
+function checkPending() {
+  var data = sheet_().getDataRange().getValues(), cutoff = Date.now() - 2 * 86400000;
+  for (var r = 1; r < data.length; r++) {
+    if (data[r][2] !== 'PENDING' || new Date(data[r][0]).getTime() < cutoff) continue;
+    try { var s = stripe_('get', '/checkout/sessions/' + data[r][9]); if (s.payment_status === 'paid') markPaid_(s); } catch (e) {}
+  }
+}
