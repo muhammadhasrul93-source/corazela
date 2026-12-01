@@ -12,5 +12,5 @@ window.CORAZELA = {
   checkoutUrl: "",
   // Pilihan: URL Google Apps Script untuk simpan pesanan ke Google Sheet (kosongkan jika tiada)
   orderWebhook: "",
-  deliveryNote: "Anggaran sampai 7–15 hari bekerja.",
+  deliveryNote: "Anggaran sampai 15–30 hari (pos antarabangsa).",
 };

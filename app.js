@@ -298,6 +298,6 @@
   $("#yr").textContent = new Date().getFullYear();
   renderCount();
   window.addEventListener("hashchange", route);
-  fetch("products.json", { cache: "no-cache" }).then(r => r.json()).then(d => { DB = d; route(); })
+  fetch("products.json", { cache: "no-cache" }).then(r => r.json()).then(d => { d.products = d.products.filter(p => !p.hidden); DB = d; route(); })
     .catch(() => { app.innerHTML = `<div class="wrap sec"><div class="empty"><b>Maaf</b>Katalog gagal dimuatkan. Sila muat semula.</div></div>`; });
 })();

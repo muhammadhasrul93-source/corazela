@@ -47,7 +47,7 @@ function catalog_() {
   if (c) return JSON.parse(c);
   var d = JSON.parse(UrlFetchApp.fetch(prop_('SITE_URL') + 'products.json').getContentText());
   var map = {};
-  d.products.forEach(function (p) { map[p.id] = p; });
+  d.products.forEach(function (p) { if (!p.hidden) map[p.id] = p; });
   try { cache.put('catalog', JSON.stringify(map), 300); } catch (e) {}
   return map;
 }
