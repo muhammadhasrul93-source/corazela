@@ -339,3 +339,12 @@ function installTriggers() {
   ScriptApp.newTrigger('syncCj').timeBased().everyHours(1).create();
   Logger.log('Trigger dipasang: checkPending (15 min), syncCj (1 jam)');
 }
+
+/** Ujian sambungan CJ (tiada pesanan dicipta): dapatkan token & baca satu varian. */
+function testCj() {
+  var tok = cjToken_();
+  Logger.log('Token CJ OK (' + tok.length + ' aksara)');
+  var pid = Object.keys(CJ_VARIANTS)[0], vid = CJ_VARIANTS[pid][Object.keys(CJ_VARIANTS[pid])[0]];
+  var st = cj_('get', '/product/stock/queryByVid?vid=' + encodeURIComponent(vid));
+  Logger.log('Stok varian ' + vid + ': ' + JSON.stringify((st || []).map(function (s) { return s.areaEn + '=' + s.storageNum; })));
+}
