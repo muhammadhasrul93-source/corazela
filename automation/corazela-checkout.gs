@@ -16,7 +16,7 @@
  * pelanggan. Status "PAID" hanya ditanda selepas Stripe sendiri mengesahkan payment_status=paid.
  */
 
-var SHIP = { semenanjung: 8, sabahSarawak: 15, freeAbove: 150 };   // mesti sama dengan config.js
+var SHIP = { semenanjung: 8, sabahSarawak: 15, freeAbove: 150, fastExtra: 15 };   // mesti sama dengan config.js
 var EAST = ['Sabah', 'Sarawak', 'W.P. Labuan'];
 var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang',
   'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
@@ -92,12 +92,15 @@ function doPost(e) {
       desc.push(prod.name + (opts ? ' [' + opts + ']' : '') + ' x' + qty);
       i++;
     });
-    var ship = sub >= SHIP.freeAbove * 100 ? 0 : (EAST.indexOf(cu.negeri) >= 0 ? SHIP.sabahSarawak : SHIP.semenanjung) * 100;
+    var fast = cu.kaedah === 'fast';
+    var ship = (sub >= SHIP.freeAbove * 100 ? 0 : (EAST.indexOf(cu.negeri) >= 0 ? SHIP.sabahSarawak : SHIP.semenanjung) * 100)
+      + (fast ? SHIP.fastExtra * 100 : 0);
+    if (fast) desc.unshift('⚡ FAST SHIPPING (CJPacket Asia Sensitive)');
     if (ship) {
       p['line_items[' + i + '][quantity]'] = 1;
       p['line_items[' + i + '][price_data][currency]'] = 'myr';
       p['line_items[' + i + '][price_data][unit_amount]'] = ship;
-      p['line_items[' + i + '][price_data][product_data][name]'] = 'Delivery (' + cu.negeri + ')';
+      p['line_items[' + i + '][price_data][product_data][name]'] = (fast ? 'Fast Shipping (' : 'Standard Shipping (') + cu.negeri + ')';
     }
 
     var id = 'CZL' + Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyMMdd') +
@@ -111,6 +114,7 @@ function doPost(e) {
     p.success_url = site + '?sid={CHECKOUT_SESSION_ID}#/berjaya';
     p.cancel_url = site + '#/troli';
     p['metadata[order_id]'] = id;
+    p['metadata[shipping]'] = fast ? 'FAST' : 'STANDARD';
     p['metadata[phone]'] = clip_(cu.tel, 30);
     p['metadata[address]'] = clip_(addr, 450);
     p['payment_intent_data[description]'] = 'CORAZELA ' + id;
@@ -157,7 +161,7 @@ function markPaid_(s) {
       var msg = 'Pesanan baharu DIBAYAR: ' + row[1] + '\n\n' + row[7] + '\n\nJumlah: RM ' + Number(row[8]).toFixed(2) +
         '\nNama: ' + row[3] + '\nTel: ' + String(row[4]).replace(/^'/, '') + '\nAlamat: ' + row[6] +
         (row[10] ? '\nNota: ' + row[10] : '') + '\n\nLangkah: buat pesanan di CJ dengan alamat ini, kemudian hantar tracking kepada pelanggan.';
-      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), '🛍️ CORAZELA ' + row[1] + ' — RM ' + Number(row[8]).toFixed(2), msg);
+      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), (String(row[7]).indexOf('FAST SHIPPING') >= 0 ? '⚡ FAST · ' : '🛍️ ') + 'CORAZELA ' + row[1] + ' — RM ' + Number(row[8]).toFixed(2), msg);
       if (prop_('TG_TOKEN') && prop_('TG_CHAT')) {
         UrlFetchApp.fetch('https://api.telegram.org/bot' + prop_('TG_TOKEN') + '/sendMessage',
           { method: 'post', payload: { chat_id: prop_('TG_CHAT'), text: msg }, muteHttpExceptions: true });

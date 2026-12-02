@@ -6,7 +6,9 @@ window.CORAZELA = {
   whatsapp: "",
   currency: "RM",
   // Caj penghantaran (RM)
-  shipping: { semenanjung: 8, sabahSarawak: 15, freeAbove: 150 },
+  // fastExtra = tambahan untuk FAST SHIPPING (udara, CJPacket Asia Sensitive) di atas kos standard
+  shipping: { semenanjung: 8, sabahSarawak: 15, freeAbove: 150, fastExtra: 15 },
+  fastNote: "Estimated delivery 7–12 days (air freight).",
   // URL Web App Apps Script (automation/corazela-checkout.gs) untuk bayaran Stripe.
   // Kosong = pesanan dihantar melalui WhatsApp sahaja.
   checkoutUrl: "https://script.google.com/macros/s/AKfycbxrQjTb7LyjbI6ZLpzdtFGh5NJEvIz4rxRLCPxteF1Y4dXj6Bt-W8qudWjnXnD6pRGPLw/exec",

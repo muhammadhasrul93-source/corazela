@@ -201,7 +201,7 @@
             ${v.map(o => `<button type="button" class="${sel[k] === o ? "on" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
           <div class="opt"><label>Quantity</label><div class="qty"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div></div>
           <div class="buy"><button class="cta ghost" id="add">Add to Bag</button><button class="cta" id="now">Buy Now</button></div>
-          <div class="perks"><div>🚚 ${esc(C.deliveryNote)}</div><div>${C.checkoutUrl ? "🔒 Secure payment: card, FPX & e-wallet" : "💬 Orders confirmed via " + CH}</div><div>🔁 Wrong size? See our <a href="#/info/pemulangan" style="color:var(--plum)">exchange policy</a></div></div>
+          <div class="perks"><div>🚚 ${esc(C.deliveryNote)}${FAST() ? `<br>⚡ Need it sooner? Choose Fast Shipping at checkout (+${RM(C.shipping.fastExtra)}, 7–12 days).` : ""}</div><div>${C.checkoutUrl ? "🔒 Secure payment: card, FPX & e-wallet" : "💬 Orders confirmed via " + CH}</div><div>🔁 Wrong size? See our <a href="#/info/pemulangan" style="color:var(--plum)">exchange policy</a></div></div>
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
         </div>
       </section>
@@ -233,11 +233,13 @@
     };
   }
 
-  function shipFee(sub, negeri) {
+  // Standard: RM8 Semenanjung / RM15 Sabah-Sarawak, PERCUMA >= freeAbove. Fast = standard + fastExtra.
+  function shipFee(sub, negeri, kaedah) {
     if (!sub) return 0;
-    if (sub >= C.shipping.freeAbove) return 0;
-    return EAST.includes(negeri) ? C.shipping.sabahSarawak : C.shipping.semenanjung;
+    const std = sub >= C.shipping.freeAbove ? 0 : (EAST.includes(negeri) ? C.shipping.sabahSarawak : C.shipping.semenanjung);
+    return std + (kaedah === "fast" ? (C.shipping.fastExtra || 0) : 0);
   }
+  const FAST = () => C.shipping.fastExtra > 0;
 
   function checkout() {
     const c = cart();
@@ -265,13 +267,18 @@
           <div class="two"><label>Postcode<input name="poskod" required inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code"></label>
             <label>City<input name="bandar" required autocomplete="address-level2"></label></div>
           <label>State<select name="negeri" required><option value="">Choose state</option>${NEGERI.map(n => `<option>${n}</option>`).join("")}</select></label>
+          ${FAST() ? `<div class="ship-opts"><span class="lbl">Shipping method</span>
+            <label class="ship-opt"><input type="radio" name="kaedah" value="standard" checked>
+              <span><b>Standard Shipping</b><small>${esc(C.deliveryNote)}</small></span><em id="fee-std"></em></label>
+            <label class="ship-opt"><input type="radio" name="kaedah" value="fast">
+              <span><b>⚡ Fast Shipping</b><small>${esc(C.fastNote)}</small></span><em id="fee-fast"></em></label></div>` : ""}
           <label>Note (optional)<input name="nota" placeholder="e.g. alternative colour, best delivery time"></label>
           <div><div class="sum"><span>Subtotal</span><span>${RM(sub)}</span></div>
-            <div class="sum"><span>Delivery</span><span id="shipv">${sub >= C.shipping.freeAbove ? "FREE" : "Choose state"}</span></div>
+            <div class="sum"><span id="shipl">Delivery</span><span id="shipv">${sub >= C.shipping.freeAbove ? "FREE" : "Choose state"}</span></div>
             <div class="sum t"><span>Total</span><span id="totv">${RM(sub)}</span></div></div>
           ${C.checkoutUrl
             ? `<button class="cta" id="paybtn" style="justify-content:center;margin-top:6px">🔒 Pay Now</button>
-               <p class="note">Secure payment via Stripe: debit/credit card, FPX (online banking) & e-wallets. ${esc(C.deliveryNote)}</p>
+               <p class="note">Secure payment via Stripe: debit/credit card, FPX (online banking) & e-wallets.</p>
                <p id="payerr" class="hint" style="display:none"></p>`
             : !C.whatsapp
             ? `<button class="cta" disabled style="justify-content:center;margin-top:6px;opacity:.6;cursor:not-allowed">Checkout opening soon</button>
@@ -282,11 +289,23 @@
     </section></div>`;
     app.querySelectorAll(".rm").forEach(b => b.onclick = () => { const n = cart().slice(); n.splice(+b.dataset.i, 1); saveCart(n); checkout(); });
     const f = $("#cof");
-    f.negeri.onchange = () => {
-      const s = shipFee(sub, f.negeri.value);
+    const upd = () => {
+      const k = FAST() ? f.kaedah.value : "standard", n = f.negeri.value;
+      if (FAST()) {
+        const std = shipFee(sub, n, "standard"), fast = shipFee(sub, n, "fast");
+        $("#fee-std").textContent = !n && sub < C.shipping.freeAbove ? "from " + RM(C.shipping.semenanjung) : std ? RM(std) : "FREE";
+        $("#fee-fast").textContent = !n && sub < C.shipping.freeAbove ? "+ " + RM(C.shipping.fastExtra) : RM(fast);
+        app.querySelectorAll(".ship-opt").forEach(o => o.classList.toggle("on", o.querySelector("input").checked));
+      }
+      $("#shipl").textContent = k === "fast" ? "Fast Shipping" : "Delivery";
+      if (!n && sub < C.shipping.freeAbove) { $("#shipv").textContent = "Choose state"; $("#totv").textContent = RM(sub); return; }
+      const s = shipFee(sub, n, k);
       $("#shipv").textContent = s ? RM(s) : "FREE";
       $("#totv").textContent = RM(sub + s);
     };
+    f.negeri.onchange = upd;
+    if (FAST()) app.querySelectorAll('input[name="kaedah"]').forEach(r => r.onchange = upd);
+    upd();
     if (user) {
       const saved = ls.get(addrKey(), {});
       const pre = { nama: user.name, email: user.email, ...saved };
@@ -299,11 +318,11 @@
       if (user) ls.set(addrKey(), { nama: d.nama, tel: d.tel, alamat: d.alamat, poskod: d.poskod, bandar: d.bandar, negeri: d.negeri });
       if (C.checkoutUrl) { payStripe(d, c); return; }
       if (!C.whatsapp) return;
-      const ship = shipFee(sub, d.negeri);
+      const ship = shipFee(sub, d.negeri, d.kaedah);
       const id = "CZL" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.random().toString(36).slice(2, 6).toUpperCase();
       const lines = c.map((l, i) => `${i + 1}. ${l.name}${Object.keys(l.opts).length ? " (" + Object.entries(l.opts).map(([k, v]) => k + ": " + v).join(", ") + ")" : ""} x${l.qty} = ${RM(l.price * l.qty)}`);
       const msg = [`🛍️ *CORAZELA ORDER ${id}*`, "", ...lines, "",
-        `Subtotal: ${RM(sub)}`, `Delivery: ${ship ? RM(ship) : "FREE"}`, `*TOTAL: ${RM(sub + ship)}*`, "",
+        `Subtotal: ${RM(sub)}`, `${d.kaedah === "fast" ? "Fast Shipping" : "Delivery"}: ${ship ? RM(ship) : "FREE"}`, `*TOTAL: ${RM(sub + ship)}*`, "",
         `Name: ${d.nama}`, `Phone: ${d.tel}`, `Address: ${d.alamat}, ${d.poskod} ${d.bandar}, ${d.negeri}`,
         ...(d.nota ? [`Note: ${d.nota}`] : []), "", "Please confirm my order. Thank you!"].join("\n");
       if (C.orderWebhook) {
@@ -413,7 +432,8 @@
     penghantaran: `<h1>Delivery</h1>
       <p>We deliver across Malaysia. ${esc(C.deliveryNote)}</p>
       <ul><li>Peninsular Malaysia: ${RM(C.shipping.semenanjung)}</li><li>Sabah, Sarawak & Labuan: ${RM(C.shipping.sabahSarawak)}</li>
-      <li>FREE on orders of ${RM(C.shipping.freeAbove)} and above</li></ul>
+      <li>FREE standard delivery on orders of ${RM(C.shipping.freeAbove)} and above</li></ul>
+      ${FAST() ? `<h3>⚡ Fast Shipping</h3><p>Need it sooner? Choose Fast Shipping at checkout for an extra ${RM(C.shipping.fastExtra)}. ${esc(C.fastNote)}</p>` : ""}
       <p>Your tracking number will be sent by ${CH} as soon as your order ships.</p>`,
     pemulangan: `<h1>Returns & Exchanges</h1>
       <p>Your happiness matters to us.</p>
@@ -421,7 +441,7 @@
       <h3>Wrong size</h3><p>Contact us by ${CH} within 7 days. Items must be unworn with tags attached. Return postage is paid by the customer.</p>`,
     soalan: `<h1>FAQ</h1>
       <details open><summary>How do I place an order?</summary><p>${C.checkoutUrl ? "Choose a product, add it to your bag, enter your address and tap \"Pay Now\". Your receipt is emailed to you." : "Choose a product, add it to your bag, enter your address and tap \"Send Order via WhatsApp\". We'll confirm and share payment details."}</p></details>
-      <details><summary>How long does delivery take?</summary><p>${esc(C.deliveryNote)}</p></details>
+      <details><summary>How long does delivery take?</summary><p>Standard: ${esc(C.deliveryNote)}${FAST() ? ` Fast Shipping (+${RM(C.shipping.fastExtra)}): ${esc(C.fastNote)}` : ""}</p></details>
       <details><summary>How do I choose my size?</summary><p>Send us your measurements (bust, waist, height) by ${CH} and we'll recommend a size.</p></details>
       <details><summary>How can I pay?</summary><p>${C.checkoutUrl ? "Pay at checkout through Stripe: debit/credit card, FPX (online banking), GrabPay or Google/Apple Pay." : "Bank transfer / DuitNow after your order is confirmed on WhatsApp."}</p></details>
       <details><summary>Do I need an account?</summary><p>No. You can check out as a guest. Signing in with Google simply saves your address and lets you see your orders.</p></details>`,
