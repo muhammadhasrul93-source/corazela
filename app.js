@@ -33,6 +33,57 @@
     toast("Ditambah ke troli ✓");
   }
 
+  // ---------- akaun (Log masuk dengan Google) ----------
+  // Profil disimpan dalam pelayar pelanggan sahaja. Token Google (sah ~1 jam) dihantar ke Apps Script
+  // hanya untuk menyemak sejarah pesanan; pelayan mengesahkannya dengan Google sebelum memulangkan data.
+  const ls = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+  let user = ls.get("corazela_user", null);
+  const jwt = t => { try { return JSON.parse(decodeURIComponent(escape(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch { return null; } };
+  const tokenOk = () => user && user.cred && user.exp * 1000 > Date.now() + 60000;
+  const addrKey = () => user ? "corazela_addr_" + user.email : null;
+
+  function renderAcct() {
+    const b = $("#acct-btn"); if (!b) return;
+    b.innerHTML = user && user.picture
+      ? `<img src="${esc(user.picture)}" alt="" referrerpolicy="no-referrer" class="avatar">`
+      : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`;
+  }
+
+  let gisReady = null;
+  function loadGIS() {
+    if (!C.googleClientId) return Promise.resolve(false);
+    return gisReady ??= new Promise(res => {
+      const s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = () => {
+        google.accounts.id.initialize({ client_id: C.googleClientId, callback: onCred, auto_select: true, ux_mode: "popup" });
+        res(true);
+      };
+      s.onerror = () => res(false);
+      document.head.appendChild(s);
+    });
+  }
+  function onCred(r) {
+    const p = jwt(r.credential); if (!p || !p.email) return;
+    user = { name: p.name || p.email, given: p.given_name || "", email: p.email, picture: p.picture || "", cred: r.credential, exp: p.exp };
+    ls.set("corazela_user", user); renderAcct();
+    toast("Selamat datang, " + (user.given || user.name.split(" ")[0]) + " 💐");
+    route(true);
+  }
+  async function gButton(el, text = "signin_with") {
+    if (!el) return;
+    if (!(await loadGIS())) { el.innerHTML = `<p class="note">Log masuk belum tersedia.</p>`; return; }
+    google.accounts.id.renderButton(el, { theme: "outline", size: "large", shape: "pill", text, logo_alignment: "left", width: Math.min(320, el.clientWidth || 320) });
+  }
+  function logout() {
+    try { google.accounts.id.disableAutoSelect(); } catch {}
+    user = null; ls.del("corazela_user"); renderAcct(); toast("Anda telah log keluar"); location.hash = "#/";
+  }
+
   function toast(t) {
     const el = $("#toast"); el.textContent = t; el.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800);
@@ -46,7 +97,7 @@
   const card = p => `
     <a class="card" href="#/produk/${encodeURIComponent(p.id)}">
       <div class="ph"><img loading="lazy" src="${esc(im(p.img, 500))}" alt="${esc(p.name)}">
-        ${p.compare > p.price ? `<span class="tag">-${Math.round((1 - p.price / p.compare) * 100)}%</span>` : ""}</div>
+        ${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}</div>
       <h3>${esc(p.name)}</h3>
       <div class="price"><b>${RM(p.price)}</b>${p.compare > p.price ? `<s>${RM(p.compare)}</s>` : ""}</div>
     </a>`;
@@ -87,18 +138,45 @@
       </div>`;
   }
 
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const SORTS = { baru: "Terbaru", murah: "Harga: rendah ke tinggi", mahal: "Harga: tinggi ke rendah" };
+  let sortBy = "baru";
+
+  function listing({ title, crumb, base, catId, q = "", focus = false }) {
+    const c = DB.categories.find(x => x.id === catId);
+    app.innerHTML = `<div class="wrap">
+      <div class="crumb"><a href="#/">Utama</a> / ${crumb}</div>
+      <section class="sec"><div class="sec-h"><h2>${title}</h2><span class="count" id="cnt"></span></div>
+      <div class="tools">
+        <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Cari produk… cth: jubah, beg, sneakers" value="${esc(q)}" autocomplete="off"></label>
+        <select id="sort" aria-label="Susun">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${k === sortBy ? "selected" : ""}>${v}</option>`).join("")}</select>
+      </div>
+      <div class="filters">
+        <a class="chip ${catId === "semua" ? "on" : ""}" href="#/kategori/semua">Semua</a>
+        ${DB.categories.map(x => `<a class="chip ${x.id === catId ? "on" : ""}" href="#/kategori/${x.id}">${esc(x.name)}</a>`).join("")}
+      </div>
+      <div id="res"></div></section></div>`;
+    const draw = () => {
+      const words = norm($("#q").value).split(/\s+/).filter(Boolean);
+      let list = base.filter(p => { const h = norm(p.name + " " + (p.desc || "")); return words.every(w => h.includes(w)); });
+      if (sortBy === "murah") list = list.slice().sort((a, b) => a.price - b.price);
+      if (sortBy === "mahal") list = list.slice().sort((a, b) => b.price - a.price);
+      $("#cnt").textContent = list.length + " produk";
+      $("#res").innerHTML = list.length ? `<div class="grid">${list.map(card).join("")}</div>`
+        : words.length ? `<div class="empty"><b>Tiada padanan</b>Cuba perkataan lain, atau <a href="#/kategori/semua" style="color:var(--plum);font-weight:600">lihat semua produk</a>.</div>` : emptyCat(c);
+    };
+    $("#q").oninput = draw;
+    $("#sort").onchange = e => { sortBy = e.target.value; draw(); };
+    draw();
+    if (focus) $("#q").focus();
+  }
+
   function category(id) {
     const all = id === "semua";
     const c = DB.categories.find(x => x.id === id);
-    const list = all ? DB.products : DB.products.filter(p => p.cat === id);
-    app.innerHTML = `<div class="wrap">
-      <div class="crumb"><a href="#/">Utama</a> / ${all ? "Semua produk" : esc(c?.name)}</div>
-      <section class="sec"><div class="sec-h"><h2>${all ? "Semua produk" : esc(c?.name)}</h2><span style="color:var(--muted);font-size:14px">${list.length} produk</span></div>
-      <div class="filters">
-        <a class="chip ${all ? "on" : ""}" href="#/kategori/semua">Semua</a>
-        ${DB.categories.map(x => `<a class="chip ${x.id === id ? "on" : ""}" href="#/kategori/${x.id}">${esc(x.name)}</a>`).join("")}
-      </div>
-      ${list.length ? `<div class="grid">${list.map(card).join("")}</div>` : emptyCat(c)}</section></div>`;
+    listing({ title: all ? "Semua produk" : esc(c?.name), crumb: all ? "Semua produk" : esc(c?.name),
+      base: all ? DB.products : DB.products.filter(p => p.cat === id), catId: all ? "semua" : id });
   }
 
   function product(id) {
@@ -128,7 +206,8 @@
         </div>
       </section>
       ${related.length ? `<section class="sec"><div class="sec-h"><h2>Anda mungkin suka</h2></div><div class="grid">${related.map(card).join("")}</div></section>` : ""}
-    </div>`;
+    </div>
+    <div class="sticky-buy"><div><small>${esc(p.name)}</small><b>${RM(p.price)}</b></div><button class="cta" id="now2">Beli Sekarang</button></div>`;
     app.querySelectorAll(".thumbs img").forEach(t => t.onclick = () => {
       $("#mainimg").src = im(t.dataset.u, 900);
       app.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
@@ -147,6 +226,11 @@
     };
     $("#add").onclick = ok;
     $("#now").onclick = () => { if (ok()) location.hash = "#/troli"; };
+    $("#now2").onclick = () => {
+      const miss = Object.keys(sel).find(k => !sel[k]);
+      if (miss) { $(".opt").scrollIntoView({ behavior: "smooth", block: "center" }); toast("Sila pilih " + miss); return; }
+      if (ok()) location.hash = "#/troli";
+    };
   }
 
   function shipFee(sub, negeri) {
@@ -170,6 +254,9 @@
         ${sub < C.shipping.freeAbove ? `<div class="hint">Tambah ${RM(C.shipping.freeAbove - sub)} lagi untuk penghantaran PERCUMA ✨</div>` : ""}
       </div>
       <div class="box"><h2>Maklumat penghantaran</h2>
+        ${C.googleClientId ? (user
+          ? `<div class="who"><img src="${esc(user.picture)}" alt="" referrerpolicy="no-referrer" class="avatar">Log masuk sebagai <b>${esc(user.email)}</b></div>`
+          : `<div class="who login-cta"><span>Log masuk untuk isi alamat secara automatik & jejak pesanan</span><div id="gbtn-co"></div></div>`) : ""}
         <form class="f" id="cof">
           <label>Nama penuh<input name="nama" required autocomplete="name"></label>
           <div class="two"><label>No. telefon<input name="tel" required inputmode="tel" autocomplete="tel" placeholder="01x-xxxxxxx"></label>
@@ -200,9 +287,16 @@
       $("#shipv").textContent = s ? RM(s) : "PERCUMA";
       $("#totv").textContent = RM(sub + s);
     };
+    if (user) {
+      const saved = ls.get(addrKey(), {});
+      const pre = { nama: user.name, email: user.email, ...saved };
+      ["nama", "tel", "email", "alamat", "poskod", "bandar", "negeri"].forEach(k => { if (pre[k] && !f[k].value) f[k].value = pre[k]; });
+      if (f.negeri.value) f.negeri.onchange();
+    } else gButton($("#gbtn-co"), "continue_with");
     f.onsubmit = e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
+      if (user) ls.set(addrKey(), { nama: d.nama, tel: d.tel, alamat: d.alamat, poskod: d.poskod, bandar: d.bandar, negeri: d.negeri });
       if (C.checkoutUrl) { payStripe(d, c); return; }
       if (!C.whatsapp) return;
       const ship = shipFee(sub, d.negeri);
@@ -260,6 +354,61 @@
     }
   }
 
+  const STATUS = { PAID: ["Dibayar · sedang disediakan", "ok"], PENDING: ["Belum dibayar", "wait"],
+    DIHANTAR: ["Telah dihantar", "ok"], SHIPPED: ["Telah dihantar", "ok"], SELESAI: ["Selesai", "ok"], BATAL: ["Dibatalkan", "no"] };
+
+  async function account() {
+    if (!C.googleClientId) {
+      app.innerHTML = `<div class="wrap sec"><div class="empty"><b>Akaun pelanggan akan datang</b>Sementara itu, resit dan status pesanan dihantar ke emel anda.</div></div>`;
+      return;
+    }
+    if (!user) {
+      app.innerHTML = `<div class="wrap"><section class="acct-in">
+        <div class="eyebrow">Akaun CORAZELA</div><h1>Log masuk</h1>
+        <p>Guna akaun Gmail anda. Tiada kata laluan baharu perlu diingat.</p>
+        <ul class="perk-list"><li>Alamat diisi automatik semasa checkout</li><li>Lihat sejarah & status pesanan</li><li>Lebih pantas untuk pesanan seterusnya</li></ul>
+        <div id="gbtn-acct" class="gbtn"></div>
+        <p class="note">Kami hanya menerima nama, emel dan gambar profil anda dari Google.</p>
+      </section></div>`;
+      gButton($("#gbtn-acct"));
+      return;
+    }
+    const a = ls.get(addrKey(), null);
+    app.innerHTML = `<div class="wrap"><section class="acct">
+      <div class="box prof"><img src="${esc(user.picture)}" alt="" referrerpolicy="no-referrer" class="avatar lg">
+        <div><h2>${esc(user.name)}</h2><small>${esc(user.email)}</small></div>
+        <button class="cta ghost sm" id="logout">Log keluar</button></div>
+      <div class="box"><h2>Alamat penghantaran</h2>
+        ${a ? `<p class="addr">${esc(a.nama)} · ${esc(a.tel)}<br>${esc(a.alamat)}, ${esc(a.poskod)} ${esc(a.bandar)}, ${esc(a.negeri)}</p>
+          <button class="linkbtn" id="clr">Padam alamat tersimpan</button>`
+          : `<p class="note" style="margin:0">Alamat akan disimpan secara automatik selepas pesanan pertama anda.</p>`}</div>
+      <div class="box"><h2>Pesanan saya</h2><div id="orders"><p class="note">Memuatkan pesanan…</p></div></div>
+    </section></div>`;
+    $("#logout").onclick = logout;
+    if ($("#clr")) $("#clr").onclick = () => { ls.del(addrKey()); account(); };
+    const box = $("#orders");
+    if (!tokenOk()) {
+      box.innerHTML = `<p class="note">Sesi anda telah tamat. Sahkan semula untuk melihat pesanan.</p><div id="gbtn-re" class="gbtn"></div>`;
+      gButton($("#gbtn-re"), "continue_with");
+      return;
+    }
+    try {
+      const r = await fetch(C.checkoutUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "orders", token: user.cred }) });
+      const out = await r.json();
+      if (out.error) throw new Error(out.error);
+      const list = out.orders || [];
+      box.innerHTML = list.length ? list.map(o => {
+        const [label, cls] = STATUS[o.status] || [o.status, "wait"];
+        return `<div class="order"><div class="oh"><b>${esc(o.id)}</b><span class="pill ${cls}">${esc(label)}</span></div>
+          <small>${esc(new Date(o.at).toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" }))} · ${RM(o.total)}</small>
+          <p>${esc(o.items).replace(/\n/g, "<br>")}</p>${o.tracking ? `<p class="trk">No. tracking: <b>${esc(o.tracking)}</b></p>` : ""}</div>`;
+      }).join("") : `<div class="empty sm"><b>Belum ada pesanan</b><a class="cta" href="#/kategori/semua">Mula membeli-belah</a></div>`;
+    } catch (e) {
+      box.innerHTML = `<p class="note">Tidak dapat memuatkan pesanan sekarang. Sila cuba sebentar lagi.</p>`;
+    }
+  }
+
   const INFO = {
     penghantaran: `<h1>Penghantaran</h1>
       <p>Kami menghantar ke seluruh Malaysia. ${esc(C.deliveryNote)}</p>
@@ -278,16 +427,19 @@
   };
 
   // ---------- router ----------
-  function route() {
+  function route(keepScroll) {
     const [, view, arg] = (location.hash || "#/").split("/");
     document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === `#/kategori/${arg}`));
+    document.body.classList.toggle("on-product", view === "produk");
     if (view === "kategori") category(decodeURIComponent(arg || "semua"));
+    else if (view === "cari") listing({ title: "Cari produk", crumb: "Cari", base: DB.products, catId: "", q: decodeURIComponent(arg || ""), focus: true });
+    else if (view === "akaun") account();
     else if (view === "produk") product(decodeURIComponent(arg || ""));
     else if (view === "troli") checkout();
     else if (view === "berjaya") success();
     else if (view === "info" && INFO[arg]) app.innerHTML = `<div class="wrap info">${INFO[arg]}</div>`;
     else home();
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
   }
 
   if (C.whatsapp) {
@@ -297,7 +449,9 @@
   } else { $("#wa-float").remove(); $("#wa-footer").remove(); }
   $("#yr").textContent = new Date().getFullYear();
   renderCount();
-  window.addEventListener("hashchange", route);
+  if (C.googleClientId) { renderAcct(); if (!user) loadGIS().then(ok => ok && google.accounts.id.prompt()); }
+  else $("#acct-btn").remove();
+  window.addEventListener("hashchange", () => route());
   fetch("products.json", { cache: "no-cache" }).then(r => r.json()).then(d => { d.products = d.products.filter(p => !p.hidden); DB = d; route(); })
     .catch(() => { app.innerHTML = `<div class="wrap sec"><div class="empty"><b>Maaf</b>Katalog gagal dimuatkan. Sila muat semula.</div></div>`; });
 })();

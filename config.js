@@ -13,4 +13,7 @@ window.CORAZELA = {
   // Pilihan: URL Google Apps Script untuk simpan pesanan ke Google Sheet (kosongkan jika tiada)
   orderWebhook: "",
   deliveryNote: "Anggaran sampai 15–30 hari (pos antarabangsa).",
+  // Log masuk dengan Google: OAuth Client ID (jenis "Web application", origin https://corazela.com.my).
+  // Kosong = butang log masuk disembunyikan.
+  googleClientId: "",
 };

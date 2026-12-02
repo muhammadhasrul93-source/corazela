@@ -20,9 +20,9 @@ var SHIP = { semenanjung: 8, sabahSarawak: 15, freeAbove: 150 };   // mesti sama
 var EAST = ['Sabah', 'Sarawak', 'W.P. Labuan'];
 var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang',
   'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
-var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota'];
+var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota', 'Tracking'];
 
-var DEFAULTS = { SITE_URL: 'https://corazela.com.my/' };
+var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', GOOGLE_CLIENT_ID: '' };
 function prop_(k) {
   var v = PropertiesService.getScriptProperties().getProperty(k);
   if (v) return v;
@@ -36,6 +36,7 @@ function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName('Pesanan') || ss.insertSheet('Pesanan');
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  else if (sh.getRange(1, HEAD.length).getValue() === '') sh.getRange(1, HEAD.length).setValue(HEAD[HEAD.length - 1]);
   return sh;
 }
 
@@ -68,6 +69,7 @@ function catalog_() {
 function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
+    if (body.action === 'orders') return json_(orders_(body.token));
     var cu = body.customer || {}, items = body.items || [];
     if (!items.length || items.length > 30) return json_({ error: 'Troli kosong.' });
     if (!cu.nama || !cu.tel || !cu.alamat || !/^\d{5}$/.test(cu.poskod || '') || NEGERI.indexOf(cu.negeri) < 0)
@@ -175,4 +177,25 @@ function checkPending() {
     if (data[r][2] !== 'PENDING' || new Date(data[r][0]).getTime() < cutoff) continue;
     try { var s = stripe_('get', '/checkout/sessions/' + data[r][9]); if (s.payment_status === 'paid') markPaid_(s); } catch (e) {}
   }
+}
+
+/**
+ * Akaun pelanggan: pulangkan pesanan milik emel yang log masuk dengan Google.
+ * Token ID disahkan oleh Google sendiri (tandatangan, tamat tempoh, audience = Client ID kedai ini)
+ * sebelum sebarang data dibaca — pelanggan hanya nampak pesanan emel mereka sendiri.
+ */
+function orders_(token) {
+  if (!token || !prop_('GOOGLE_CLIENT_ID')) return { error: 'Log masuk tidak tersedia.' };
+  var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return { error: 'Sesi tamat. Sila log masuk semula.' };
+  var t = JSON.parse(res.getContentText());
+  if (t.aud !== prop_('GOOGLE_CLIENT_ID') || String(t.email_verified) !== 'true' || !t.email) return { error: 'Sesi tidak sah.' };
+  var email = String(t.email).toLowerCase(), data = sheet_().getDataRange().getValues(), out = [];
+  for (var r = data.length - 1; r >= 1 && out.length < 50; r--) {
+    var row = data[r];
+    if (String(row[5]).toLowerCase() !== email) continue;
+    if (row[2] === 'PENDING' && Date.now() - new Date(row[0]).getTime() > 2 * 86400000) continue;  // cubaan bayar yang ditinggalkan
+    out.push({ id: row[1], at: new Date(row[0]).toISOString(), status: row[2], items: row[7], total: Number(row[8]) || 0, tracking: row[11] || '' });
+  }
+  return { orders: out };
 }
