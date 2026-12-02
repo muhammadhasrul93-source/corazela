@@ -26,7 +26,7 @@ var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat'
 // indeks lajur (0-based)
 var C_STATUS = 2, C_EMAIL = 5, C_TRACK = 11, C_CJID = 12, C_CJST = 13, C_DATA = 14;
 
-var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', GOOGLE_CLIENT_ID: '635203574986-h3op4mrq0m95jbvrqg9e3ba0g9cn80rg.apps.googleusercontent.com' };
+var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', MAIL_FROM: 'orders@corazela.com.my', MAIL_REPLY_TO: 'hello@corazela.com.my', GOOGLE_CLIENT_ID: '635203574986-h3op4mrq0m95jbvrqg9e3ba0g9cn80rg.apps.googleusercontent.com' };
 function prop_(k) {
   var v = PropertiesService.getScriptProperties().getProperty(k);
   if (v) return v;
@@ -234,14 +234,21 @@ function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function
 
 function sendCustomer_(to, subject, html) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(to || ''))) return;
+  var body = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#2a1f26;line-height:1.6;max-width:560px">' +
+    '<p style="font-family:Georgia,serif;font-size:24px;letter-spacing:4px;color:#5b2a4a;margin:0 0 16px">CORAZELA</p>' + html +
+    '<p style="color:#7b6b74;font-size:13px;margin-top:24px">Questions? Just reply to this email.<br>' +
+    '<a href="' + prop_('SITE_URL') + '#/akaun" style="color:#5b2a4a">View my orders</a> · ' +
+    '<a href="' + prop_('SITE_URL') + '" style="color:#5b2a4a">corazela.com.my</a></p></div>';
+  var subj = 'CORAZELA · ' + subject;
   try {
-    MailApp.sendEmail({ to: String(to), subject: 'CORAZELA · ' + subject, name: 'CORAZELA',
-      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;color:#2a1f26;line-height:1.6;max-width:560px">' +
-        '<p style="font-family:Georgia,serif;font-size:24px;letter-spacing:4px;color:#5b2a4a;margin:0 0 16px">CORAZELA</p>' + html +
-        '<p style="color:#7b6b74;font-size:13px;margin-top:24px">Questions? Just reply to this email.<br>' +
-        '<a href="' + prop_('SITE_URL') + '#/akaun" style="color:#5b2a4a">View my orders</a> · ' +
-        '<a href="' + prop_('SITE_URL') + '" style="color:#5b2a4a">corazela.com.my</a></p></div>' });
+    // Hantar dari orders@corazela.com.my jika alias "Send mail as" telah disediakan dalam Gmail pemilik
+    var from = prop_('MAIL_FROM');
+    if (from && GmailApp.getAliases().indexOf(from) >= 0) {
+      GmailApp.sendEmail(String(to), subj, 'Please view this email in HTML.', { htmlBody: body, name: 'CORAZELA', from: from, replyTo: prop_('MAIL_REPLY_TO') });
+      return;
+    }
   } catch (e) {}
+  try { MailApp.sendEmail({ to: String(to), subject: subj, name: 'CORAZELA', replyTo: prop_('MAIL_REPLY_TO'), htmlBody: body }); } catch (e) {}
 }
 
 function cjToken_() {
@@ -336,4 +343,11 @@ function syncCj() {
         'CJ telah membatalkan pesanan ' + row[C_CJID] + ' untuk ' + row[1] + ' (' + row[3] + ').\nSemak di CJ dan hubungi pelanggan / buat refund di Stripe jika perlu.');
     }
   }
+}
+
+/** Jalankan SEKALI dari editor (pilih fungsi ini > Run) untuk beri kebenaran Gmail & semak alias. */
+function testEmailSetup() {
+  var aliases = GmailApp.getAliases();
+  Logger.log('Alias Gmail: ' + JSON.stringify(aliases));
+  Logger.log(aliases.indexOf(prop_('MAIL_FROM')) >= 0 ? 'OK: emel pelanggan akan dihantar dari ' + prop_('MAIL_FROM') : 'BELUM: tambah "Send mail as" ' + prop_('MAIL_FROM') + ' dalam tetapan Gmail');
 }
