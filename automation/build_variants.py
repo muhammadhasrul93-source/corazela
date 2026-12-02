@@ -38,7 +38,7 @@ def SYN(rv, dvals):
     if len(dvals)==1 and dvals[0]=='Free Size': return 'Free Size'
     return None
 d=json.load(open(os.path.join(ROOT,'products.json'))); src=json.load(open(os.path.join(ROOT,'sources.json')))
-manual={}
+manual=json.load(open(os.path.join(HERE,'optmap.json'))) if os.path.exists(os.path.join(HERE,'optmap.json')) else {}  # pid -> pilihan -> nilai CJ -> nilai laman
 raw={}
 for p in d['products']:
     if p.get('hidden'): continue
@@ -59,7 +59,7 @@ for p in d['products']:
         ok=True
         for dk,dvals in opts.items():
             want=KEYMAP.get(dk.lower(),dk.lower())
-            idx=[i for i,k in enumerate(keys) if k in (want,'colour' if want=='color' else want) or (want=='size' and ('size' in k or 'height' in k))]
+            idx=[i for i,k in enumerate(keys) if k in (want,'colour' if want=='color' else want) or (want=='size' and ('size' in k or 'height' in k or k=='age'))]
             if not idx or len(parts)!=len(keys): ok=False; break
             rv=parts[idx[0]]
             cand=[x for x in dvals if n(x)==n(rv) or n(x)==n(norm_size(rv))]
