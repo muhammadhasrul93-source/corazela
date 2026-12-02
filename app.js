@@ -212,16 +212,25 @@
       $("#mainimg").src = im(t.dataset.u, 900);
       app.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
     });
+    // kombinasi yang tiada stok di pembekal (p.na) dipangkah & tidak boleh dibeli
+    const NA = new Set(p.na || []);
+    const ckey = o => JSON.stringify(Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]])));
+    const isNA = o => Object.values(o).every(Boolean) && NA.has(ckey(o));
+    const paintNA = () => app.querySelectorAll(".chips").forEach(g => g.querySelectorAll("button").forEach(x =>
+      x.classList.toggle("na", isNA({ ...sel, [g.dataset.k]: x.dataset.v }))));
     app.querySelectorAll(".chips").forEach(g => g.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
       sel[g.dataset.k] = b.dataset.v;
       g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      paintNA();
     });
+    paintNA();
     $("#qm").onclick = () => { qty = Math.max(1, qty - 1); $("#qv").textContent = qty; };
     $("#qp").onclick = () => { qty = Math.min(20, qty + 1); $("#qv").textContent = qty; };
     const ok = () => {
       const miss = Object.keys(sel).find(k => !sel[k]);
       if (miss) { toast("Please choose a " + miss.toLowerCase()); return false; }
+      if (isNA(sel)) { toast("Sorry, this combination is out of stock"); return false; }
       addToCart(p, { ...sel }, qty); return true;
     };
     $("#add").onclick = ok;
@@ -373,8 +382,8 @@
     }
   }
 
-  const STATUS = { PAID: ["Paid · preparing", "ok"], PENDING: ["Awaiting payment", "wait"],
-    DIHANTAR: ["Shipped", "ok"], SHIPPED: ["Shipped", "ok"], SELESAI: ["Completed", "ok"], BATAL: ["Cancelled", "no"] };
+  const STATUS = { PAID: ["Order confirmed", "ok"], PENDING: ["Awaiting payment", "wait"], PROCESSING: ["Being packed", "ok"],
+    DIHANTAR: ["Shipped", "ok"], SHIPPED: ["Shipped", "ok"], DELIVERED: ["Delivered", "ok"], SELESAI: ["Completed", "ok"], BATAL: ["Cancelled", "no"], CANCELLED: ["Cancelled", "no"] };
 
   async function account() {
     if (!C.googleClientId) {
@@ -421,7 +430,7 @@
         const [label, cls] = STATUS[o.status] || [o.status, "wait"];
         return `<div class="order"><div class="oh"><b>${esc(o.id)}</b><span class="pill ${cls}">${esc(label)}</span></div>
           <small>${esc(new Date(o.at).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" }))} · ${RM(o.total)}</small>
-          <p>${esc(o.items).replace(/\n/g, "<br>")}</p>${o.tracking ? `<p class="trk">Tracking no.: <b>${esc(o.tracking)}</b></p>` : ""}</div>`;
+          <p>${esc(o.items).replace(/\n/g, "<br>")}</p>${o.tracking ? `<p class="trk">Tracking no.: <b>${esc(o.tracking)}</b> · <a href="https://t.17track.net/en#nums=${encodeURIComponent(o.tracking)}" target="_blank" rel="noopener">Track parcel →</a></p>` : ""}</div>`;
       }).join("") : `<div class="empty sm"><b>No orders yet</b><a class="cta" href="#/kategori/semua">Start shopping</a></div>`;
     } catch (e) {
       box.innerHTML = `<p class="note">Couldn't load your orders right now. Please try again shortly.</p>`;

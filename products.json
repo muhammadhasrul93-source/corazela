@@ -1071,7 +1071,12 @@
      "90cm"
     ]
    },
-   "desc": "Warm romper with bunny ears. Our best seller for babies."
+   "desc": "Warm romper with bunny ears. Our best seller for babies.",
+   "na": [
+    "{\"Colour\":\"Grey\",\"Size\":\"66cm\"}",
+    "{\"Colour\":\"Grey\",\"Size\":\"73cm\"}",
+    "{\"Colour\":\"Grey\",\"Size\":\"90cm\"}"
+   ]
   },
   {
    "id": "cj-1384011189276774400",
@@ -1232,7 +1237,17 @@
      "160cm"
     ]
    },
-   "desc": "Sparkly blue lace gown for parties and birthdays."
+   "desc": "Sparkly blue lace gown for parties and birthdays.",
+   "na": [
+    "{\"Colour\":\"Champagne\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Red\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"White\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Blue\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Black\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Purple\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Sky Blue\",\"Size\":\"160cm\"}",
+    "{\"Colour\":\"Wine Red\",\"Size\":\"160cm\"}"
+   ]
   },
   {
    "id": "cj-1648508598328242176",

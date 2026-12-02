@@ -9,6 +9,8 @@
  *     (pilihan) SITE_URL  = lalai https://corazela.com.my/
  *     (pilihan) OWNER_EMAIL = lalai emel akaun Google pemilik skrip
  *     (pilihan) TG_TOKEN + TG_CHAT = hantar notifikasi ke Telegram
+ *       CJ_API_KEY   = kunci API CJ (auto-order). Tambah juga fail kedua "variants.gs" (jana dengan automation/build_variants.py)
+ *  Trigger: checkPending setiap 15 minit; syncCj setiap jam.
  *  3. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
  *  4. Salin URL ".../exec" ke config.js -> checkoutUrl.
  *
@@ -20,7 +22,9 @@ var SHIP = { semenanjung: 8, sabahSarawak: 15, freeAbove: 150, fastExtra: 15 }; 
 var EAST = ['Sabah', 'Sarawak', 'W.P. Labuan'];
 var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang',
   'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
-var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota', 'Tracking'];
+var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota', 'Tracking', 'CJ Order', 'CJ Status', 'Data'];
+// indeks lajur (0-based)
+var C_STATUS = 2, C_EMAIL = 5, C_TRACK = 11, C_CJID = 12, C_CJST = 13, C_DATA = 14;
 
 var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', GOOGLE_CLIENT_ID: '635203574986-h3op4mrq0m95jbvrqg9e3ba0g9cn80rg.apps.googleusercontent.com' };
 function prop_(k) {
@@ -36,7 +40,10 @@ function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName('Pesanan') || ss.insertSheet('Pesanan');
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); }
-  else if (sh.getRange(1, HEAD.length).getValue() === '') sh.getRange(1, HEAD.length).setValue(HEAD[HEAD.length - 1]);
+  else {
+    var h = sh.getRange(1, 1, 1, HEAD.length).getValues()[0];
+    HEAD.forEach(function (name, i) { if (h[i] === '') sh.getRange(1, i + 1).setValue(name); });
+  }
   return sh;
 }
 
@@ -127,8 +134,11 @@ function doPost(e) {
     p['payment_intent_data[shipping][address][country]'] = 'MY';
 
     var s = stripe_('post', '/checkout/sessions', p);
+    var data = { fast: fast, nama: clip_(cu.nama, 50), tel: clip_(cu.tel, 20), alamat: clip_(cu.alamat, 300), poskod: cu.poskod,
+      bandar: clip_(cu.bandar, 50), negeri: cu.negeri,
+      items: items.map(function (it) { return { id: it.id, opts: it.opts || {}, qty: Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1)) }; }) };
     sheet_().appendRow([new Date(), id, 'PENDING', clip_(cu.nama, 100), "'" + clip_(cu.tel, 30), clip_(cu.email, 120),
-      addr, desc.join('\n'), (sub + ship) / 100, s.id, clip_(cu.nota, 200)]);
+      addr, desc.join('\n'), (sub + ship) / 100, s.id, clip_(cu.nota, 200), '', '', '', JSON.stringify(data)]);
     return json_({ url: s.url, id: id });
   } catch (err) {
     return json_({ error: String(err.message || err) });
@@ -158,10 +168,17 @@ function markPaid_(s) {
       if (data[r][2] === 'PAID') return;              // dah diproses
       sh.getRange(r + 1, 3).setValue('PAID');
       var row = data[r];
+      var cj = createCjOrder_(sh, r + 1, row);
       var msg = 'Pesanan baharu DIBAYAR: ' + row[1] + '\n\n' + row[7] + '\n\nJumlah: RM ' + Number(row[8]).toFixed(2) +
         '\nNama: ' + row[3] + '\nTel: ' + String(row[4]).replace(/^'/, '') + '\nAlamat: ' + row[6] +
-        (row[10] ? '\nNota: ' + row[10] : '') + '\n\nLangkah: buat pesanan di CJ dengan alamat ini, kemudian hantar tracking kepada pelanggan.';
-      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), (String(row[7]).indexOf('FAST SHIPPING') >= 0 ? '⚡ FAST · ' : '🛍️ ') + 'CORAZELA ' + row[1] + ' — RM ' + Number(row[8]).toFixed(2), msg);
+        (row[10] ? '\nNota: ' + row[10] : '') + '\n\n' + (cj.ok
+          ? '✅ Pesanan CJ telah dicipta: ' + cj.orderId + ' (kos CJ ~$' + cj.amount + ').\nLangkah: buka CJ > My Orders, sahkan & BAYAR pesanan ini. Status & tracking akan dikemas kini kepada pelanggan secara automatik.'
+          : '⚠️ Pesanan CJ GAGAL dicipta automatik: ' + cj.error + '\nSila buat pesanan di CJ secara manual dengan alamat di atas, kemudian isi No. CJ Order (lajur M) dalam Sheet.');
+      sendCustomer_(row[5], 'Order confirmed: ' + row[1],
+        '<p>Hi ' + esc_(String(row[3]).split(' ')[0]) + ',</p><p>Thank you for shopping with CORAZELA! We have received your payment and your order <b>' + esc_(row[1]) + '</b> is confirmed.</p>' +
+        '<p><b>Items</b><br>' + esc_(row[7]).replace(/\n/g, '<br>') + '</p><p><b>Total paid:</b> RM ' + Number(row[8]).toFixed(2) + '<br><b>Delivery to:</b> ' + esc_(row[6]) + '</p>' +
+        '<p>We will email you again when your parcel ships, with a tracking number.</p>');
+      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), (cj.ok ? '' : '⚠️ ') + (String(row[7]).indexOf('FAST SHIPPING') >= 0 ? '⚡ FAST · ' : '🛍️ ') + 'CORAZELA ' + row[1] + ' — RM ' + Number(row[8]).toFixed(2), msg);
       if (prop_('TG_TOKEN') && prop_('TG_CHAT')) {
         UrlFetchApp.fetch('https://api.telegram.org/bot' + prop_('TG_TOKEN') + '/sendMessage',
           { method: 'post', payload: { chat_id: prop_('TG_CHAT'), text: msg }, muteHttpExceptions: true });
@@ -202,4 +219,121 @@ function orders_(token) {
     out.push({ id: row[1], at: new Date(row[0]).toISOString(), status: row[2], items: row[7], total: Number(row[8]) || 0, tracking: row[11] || '' });
   }
   return { orders: out };
+}
+
+/* ====================== AUTO-ORDER CJ DROPSHIPPING ======================
+ * Script Property CJ_API_KEY (dimasukkan oleh pemilik) diperlukan.
+ * Fail kedua "variants.gs" (CJ_VARIANTS) memetakan pilihan laman -> vid CJ.
+ * Pesanan dicipta dengan payType 3 = CIPTA SAHAJA; pemilik bayar sendiri di CJ.
+ * Trigger: syncCj setiap jam -> kemas kini status/tracking & emel pelanggan.
+ */
+var CJ_API = 'https://developers.cjdropshipping.com/api2.0/v1';
+var CJ_LOGISTIC = { standard: 'CJPacket Asia Liquid Line', fast: 'CJPacket Asia Sensitive' };
+
+function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function sendCustomer_(to, subject, html) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(to || ''))) return;
+  try {
+    MailApp.sendEmail({ to: String(to), subject: 'CORAZELA · ' + subject, name: 'CORAZELA',
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;color:#2a1f26;line-height:1.6;max-width:560px">' +
+        '<p style="font-family:Georgia,serif;font-size:24px;letter-spacing:4px;color:#5b2a4a;margin:0 0 16px">CORAZELA</p>' + html +
+        '<p style="color:#7b6b74;font-size:13px;margin-top:24px">Questions? Just reply to this email.<br>' +
+        '<a href="' + prop_('SITE_URL') + '#/akaun" style="color:#5b2a4a">View my orders</a> · ' +
+        '<a href="' + prop_('SITE_URL') + '" style="color:#5b2a4a">corazela.com.my</a></p></div>' });
+  } catch (e) {}
+}
+
+function cjToken_() {
+  var P = PropertiesService.getScriptProperties();
+  var tok = P.getProperty('CJ_TOKEN'), exp = Number(P.getProperty('CJ_TOKEN_EXP') || 0);
+  if (tok && exp > Date.now() + 86400000) return tok;
+  if (!prop_('CJ_API_KEY')) throw new Error('CJ_API_KEY belum diset dalam Script Properties');
+  var res = UrlFetchApp.fetch(CJ_API + '/authentication/getAccessToken', { method: 'post', contentType: 'application/json',
+    payload: JSON.stringify({ apiKey: prop_('CJ_API_KEY') }), muteHttpExceptions: true });
+  var out = JSON.parse(res.getContentText());
+  if (!out.data || !out.data.accessToken) throw new Error('CJ token: ' + (out.message || res.getResponseCode()));
+  var e = Date.parse(out.data.accessTokenExpiryDate) || (Date.now() + 14 * 86400000);
+  P.setProperties({ CJ_TOKEN: out.data.accessToken, CJ_TOKEN_EXP: String(e) });
+  return out.data.accessToken;
+}
+
+function cj_(method, path, body) {
+  var opt = { method: method, headers: { 'CJ-Access-Token': cjToken_() }, muteHttpExceptions: true };
+  if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
+  var out = JSON.parse(UrlFetchApp.fetch(CJ_API + path, opt).getContentText() || '{}');
+  if (out.code !== 200) throw new Error(out.message || ('CJ error ' + out.code));
+  return out.data;
+}
+
+function vkey_(opts) {
+  var o = {}; Object.keys(opts || {}).sort().forEach(function (k) { o[k] = opts[k]; });
+  return JSON.stringify(o);
+}
+
+/** Cipta pesanan di CJ untuk baris Sheet (rowNum 1-based). Pulang {ok, orderId, amount} atau {ok:false, error}. */
+function createCjOrder_(sh, rowNum, row) {
+  try {
+    if (row[C_CJID]) return { ok: true, orderId: row[C_CJID], amount: '?' };
+    var d = JSON.parse(row[C_DATA] || '{}');
+    if (!d.items) throw new Error('tiada data pesanan (pesanan lama)');
+    if (typeof CJ_VARIANTS === 'undefined') throw new Error('fail variants.gs tiada');
+    var products = d.items.map(function (it) {
+      var vid = (CJ_VARIANTS[it.id] || {})[vkey_(it.opts)];
+      if (!vid) throw new Error('varian CJ tidak dijumpai untuk ' + it.id + ' ' + vkey_(it.opts));
+      return { vid: vid, quantity: it.qty, storeLineItemId: it.id };
+    });
+    var phone = String(d.tel || '').replace(/[^\d+]/g, '');
+    var res = cj_('post', '/shopping/order/createOrderV2', {
+      orderNumber: row[1], shippingCountryCode: 'MY', shippingCountry: 'Malaysia',
+      shippingProvince: String(d.negeri).replace(/^W\.P\.\s*/, ''), shippingCity: d.bandar, shippingZip: d.poskod,
+      shippingAddress: d.alamat, shippingCustomerName: d.nama, shippingPhone: phone, taxId: phone.replace(/\D/g, '') || '0',
+      remark: 'CORAZELA ' + row[1], logisticName: d.fast ? CJ_LOGISTIC.fast : CJ_LOGISTIC.standard,
+      fromCountryCode: 'CN', payType: 3, products: products });
+    sh.getRange(rowNum, C_CJID + 1).setValue(res.orderId);
+    sh.getRange(rowNum, C_CJST + 1).setValue('CREATED · belum bayar di CJ');
+    return { ok: true, orderId: res.orderId, amount: (Number(res.productAmount || 0) + Number(res.postageAmount || 0)).toFixed(2) };
+  } catch (e) {
+    sh.getRange(rowNum, C_CJST + 1).setValue('ERROR: ' + String(e.message || e).slice(0, 200));
+    return { ok: false, error: String(e.message || e) };
+  }
+}
+
+/** Trigger setiap jam: semak status CJ, kemas kini Sheet & maklumkan pelanggan. */
+function syncCj() {
+  var sh = sheet_(), data = sh.getDataRange().getValues();
+  for (var r = 1; r < data.length; r++) {
+    var row = data[r], st = row[C_STATUS];
+    if (st === 'PAID' && !row[C_CJID] && !row[C_CJST]) { createCjOrder_(sh, r + 1, row); continue; }   // cuba semula
+    if (!row[C_CJID] || ['DELIVERED', 'CANCELLED', 'BATAL', 'SELESAI'].indexOf(st) >= 0) continue;
+    var o;
+    try { o = cj_('get', '/shopping/order/getOrderDetail?orderId=' + encodeURIComponent(row[C_CJID])); } catch (e) { continue; }
+    Utilities.sleep(1100);
+    var cs = String(o.orderStatus || ''), trk = o.trackNumber || '';
+    var paidAtCj = ['PENDING', 'PROCESSING', 'UNSHIPPED'].indexOf(cs) >= 0;
+    sh.getRange(r + 1, C_CJST + 1).setValue(cs + (cs === 'CREATED' || cs === 'IN_CART' || cs === 'UNPAID' ? ' · belum bayar di CJ' : ''));
+    if (paidAtCj && st === 'PAID') {
+      sh.getRange(r + 1, C_STATUS + 1).setValue('PROCESSING');
+      sendCustomer_(row[C_EMAIL], 'Your order ' + row[1] + ' is being packed',
+        '<p>Good news! Your order <b>' + esc_(row[1]) + '</b> is now being prepared for shipping.</p>' +
+        '<p>We will email you your tracking number as soon as it ships.</p>');
+    }
+    if ((cs === 'SHIPPED' || cs === 'DELIVERED') && trk && !row[C_TRACK]) {
+      sh.getRange(r + 1, C_TRACK + 1).setValue(trk);
+      sh.getRange(r + 1, C_STATUS + 1).setValue(cs);
+      var link = 'https://t.17track.net/en#nums=' + encodeURIComponent(trk);
+      sendCustomer_(row[C_EMAIL], 'Your order ' + row[1] + ' has shipped 📦',
+        '<p>Your order <b>' + esc_(row[1]) + '</b> is on its way!</p><p><b>Tracking number:</b> ' + esc_(trk) + '<br>' +
+        '<a href="' + link + '" style="display:inline-block;margin-top:10px;background:#5b2a4a;color:#fff;padding:10px 20px;border-radius:999px;text-decoration:none">Track my parcel</a></p>' +
+        '<p>' + (String(row[7]).indexOf('FAST SHIPPING') >= 0 ? 'Fast Shipping: usually arrives within 4–7 days.' : 'Standard shipping: usually arrives within 15–30 days.') +
+        ' Tracking may take 1–2 days to show updates.</p>');
+    } else if (cs === 'DELIVERED' && st !== 'DELIVERED') {
+      sh.getRange(r + 1, C_STATUS + 1).setValue('DELIVERED');
+    }
+    if (cs === 'CANCELLED' && st !== 'CANCELLED') {
+      sh.getRange(r + 1, C_STATUS + 1).setValue('CANCELLED');
+      if (prop_('OWNER_EMAIL')) MailApp.sendEmail(prop_('OWNER_EMAIL'), '⚠️ CJ BATAL pesanan ' + row[1],
+        'CJ telah membatalkan pesanan ' + row[C_CJID] + ' untuk ' + row[1] + ' (' + row[3] + ').\nSemak di CJ dan hubungi pelanggan / buat refund di Stripe jika perlu.');
+    }
+  }
 }
