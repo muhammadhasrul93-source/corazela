@@ -1,7 +1,7 @@
 // ===== TETAPAN KEDAI CORAZELA — ubah di sini sahaja =====
 window.CORAZELA = {
   storeName: "CORAZELA",
-  tagline: "Fesyen Wanita & Si Kecil",
+  tagline: "Women's & Kids' Fashion",
   // Nombor WhatsApp untuk terima pesanan (format 60xxxxxxxxx, tanpa + atau -)
   whatsapp: "",
   currency: "RM",
@@ -12,8 +12,8 @@ window.CORAZELA = {
   checkoutUrl: "https://script.google.com/macros/s/AKfycbxrQjTb7LyjbI6ZLpzdtFGh5NJEvIz4rxRLCPxteF1Y4dXj6Bt-W8qudWjnXnD6pRGPLw/exec",
   // Pilihan: URL Google Apps Script untuk simpan pesanan ke Google Sheet (kosongkan jika tiada)
   orderWebhook: "",
-  deliveryNote: "Anggaran sampai 15–30 hari (pos antarabangsa).",
+  deliveryNote: "Estimated delivery 15–30 days (international post).",
   // Log masuk dengan Google: OAuth Client ID (jenis "Web application", origin https://corazela.com.my).
   // Kosong = butang log masuk disembunyikan.
-  googleClientId: "",
+  googleClientId: "635203574986-h3op4mrq0m95jbvrqg9e3ba0g9cn80rg.apps.googleusercontent.com",
 };

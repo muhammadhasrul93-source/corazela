@@ -22,7 +22,7 @@ var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Pe
   'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
 var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota', 'Tracking'];
 
-var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', GOOGLE_CLIENT_ID: '' };
+var DEFAULTS = { SITE_URL: 'https://corazela.com.my/', GOOGLE_CLIENT_ID: '635203574986-h3op4mrq0m95jbvrqg9e3ba0g9cn80rg.apps.googleusercontent.com' };
 function prop_(k) {
   var v = PropertiesService.getScriptProperties().getProperty(k);
   if (v) return v;
@@ -71,16 +71,16 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     if (body.action === 'orders') return json_(orders_(body.token));
     var cu = body.customer || {}, items = body.items || [];
-    if (!items.length || items.length > 30) return json_({ error: 'Troli kosong.' });
+    if (!items.length || items.length > 30) return json_({ error: 'Your bag is empty.' });
     if (!cu.nama || !cu.tel || !cu.alamat || !/^\d{5}$/.test(cu.poskod || '') || NEGERI.indexOf(cu.negeri) < 0)
-      return json_({ error: 'Sila lengkapkan maklumat penghantaran.' });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cu.email || '')) return json_({ error: 'Emel tidak sah.' });
+      return json_({ error: 'Please complete your delivery details.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cu.email || '')) return json_({ error: 'Please enter a valid email.' });
 
     var cat = catalog_(), p = {}, sub = 0, desc = [], i = 0;
     items.forEach(function (it) {
       var prod = cat[it.id];
       var qty = Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1));
-      if (!prod) throw new Error('Produk tidak lagi dijual: ' + it.id);
+      if (!prod) throw new Error('This item is no longer available: ' + it.id);
       var opts = Object.keys(it.opts || {}).map(function (k) { return clip_(k, 20) + ': ' + clip_(it.opts[k], 30); }).join(', ');
       var cents = Math.round(prod.price * 100);
       sub += cents * qty;
@@ -97,7 +97,7 @@ function doPost(e) {
       p['line_items[' + i + '][quantity]'] = 1;
       p['line_items[' + i + '][price_data][currency]'] = 'myr';
       p['line_items[' + i + '][price_data][unit_amount]'] = ship;
-      p['line_items[' + i + '][price_data][product_data][name]'] = 'Penghantaran (' + cu.negeri + ')';
+      p['line_items[' + i + '][price_data][product_data][name]'] = 'Delivery (' + cu.negeri + ')';
     }
 
     var id = 'CZL' + Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyMMdd') +
@@ -185,11 +185,11 @@ function checkPending() {
  * sebelum sebarang data dibaca — pelanggan hanya nampak pesanan emel mereka sendiri.
  */
 function orders_(token) {
-  if (!token || !prop_('GOOGLE_CLIENT_ID')) return { error: 'Log masuk tidak tersedia.' };
+  if (!token || !prop_('GOOGLE_CLIENT_ID')) return { error: 'Sign-in is not available.' };
   var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token), { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) return { error: 'Sesi tamat. Sila log masuk semula.' };
+  if (res.getResponseCode() !== 200) return { error: 'Your session has expired. Please sign in again.' };
   var t = JSON.parse(res.getContentText());
-  if (t.aud !== prop_('GOOGLE_CLIENT_ID') || String(t.email_verified) !== 'true' || !t.email) return { error: 'Sesi tidak sah.' };
+  if (t.aud !== prop_('GOOGLE_CLIENT_ID') || String(t.email_verified) !== 'true' || !t.email) return { error: 'Invalid session.' };
   var email = String(t.email).toLowerCase(), data = sheet_().getDataRange().getValues(), out = [];
   for (var r = data.length - 1; r >= 1 && out.length < 50; r--) {
     var row = data[r];

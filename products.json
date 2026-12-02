@@ -3,30 +3,30 @@
  "categories": [
   {
    "id": "wanita",
-   "name": "Baju Wanita",
-   "blurb": "Dres, blouse & kemeja harian"
+   "name": "Women's Fashion",
+   "blurb": "Dresses, blouses & everyday shirts"
   },
   {
    "id": "beg",
-   "name": "Beg Tangan",
-   "blurb": "Tote, sling & clutch"
+   "name": "Handbags",
+   "blurb": "Totes, slings & clutches"
   },
   {
    "id": "kasut",
-   "name": "Kasut Wanita",
-   "blurb": "Sneakers, sandal & flat"
+   "name": "Women's Shoes",
+   "blurb": "Sneakers, sandals & flats"
   },
   {
    "id": "kanak",
-   "name": "Baju Kanak-kanak",
-   "blurb": "Comel & selesa untuk si kecil"
+   "name": "Kids",
+   "blurb": "Cute & comfy for little ones"
   }
  ],
  "products": [
   {
    "id": "cj-1384759434374418432",
    "cat": "wanita",
-   "name": "Jubah Satin Bertali Pinggang",
+   "name": "Belted Satin Abaya",
    "price": 122.9,
    "compare": 178.9,
    "img": "https://cf.cjdropshipping.com/1619005525483.jpg",
@@ -40,14 +40,14 @@
     "https://cf.cjdropshipping.com/1619005525485.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hijau",
-     "Hitam",
-     "Merah",
+    "Colour": [
+     "Green",
+     "Black",
+     "Red",
      "Pink",
-     "Ungu Lembut"
+     "Lavender"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -55,12 +55,12 @@
      "2XL"
     ]
    },
-   "desc": "Jubah satin lengan belon dengan tali pinggang. Antara pilihan paling laris."
+   "desc": "Satin abaya with balloon sleeves and a matching belt. One of our best sellers."
   },
   {
    "id": "cj-6CFE2CFC-2399-44C7-A0D3-5569B976E423",
    "cat": "wanita",
-   "name": "Abaya Kardigan Dua Tona",
+   "name": "Two-Tone Cardigan Abaya",
    "price": 98.9,
    "compare": 143.9,
    "img": "https://cf.cjdropshipping.com/20200711/2321865296683.jpg",
@@ -70,10 +70,10 @@
     "https://cf.cjdropshipping.com/20200711/749458130375.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hitam"
+    "Colour": [
+     "Black"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -82,12 +82,12 @@
      "3XL"
     ]
    },
-   "desc": "Abaya terbuka gaya kardigan dengan jalur kontras. Padankan dengan dres atau seluar."
+   "desc": "Open-front cardigan-style abaya with contrast trim. Layer it over a dress or trousers."
   },
   {
    "id": "cj-780F6C28-5BD9-4071-B454-351DFFA8AED6",
    "cat": "wanita",
-   "name": "Jubah Sulam Elegan",
+   "name": "Elegant Embroidered Abaya",
    "price": 78.9,
    "compare": 114.9,
    "img": "https://cf.cjdropshipping.com/15854112/729336499344.jpg",
@@ -97,12 +97,12 @@
     "https://cf.cjdropshipping.com/20200405/14097150471401.png"
    ],
    "options": {
-    "Warna": [
-     "Hitam",
-     "Biru Navy",
-     "Hijau"
+    "Colour": [
+     "Black",
+     "Navy",
+     "Green"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -113,12 +113,12 @@
      "5XL"
     ]
    },
-   "desc": "Jubah labuh dengan sulaman halus di bahagian dada. Selesa untuk harian, cantik untuk majlis."
+   "desc": "Floor-length abaya with delicate embroidery across the chest. Comfortable for every day, lovely for occasions."
   },
   {
    "id": "cj-1380757935394787328",
    "cat": "wanita",
-   "name": "Dres Maxi Lembut Lengan Panjang",
+   "name": "Soft Long-Sleeve Maxi Dress",
    "price": 70.9,
    "compare": 102.9,
    "img": "https://cf.cjdropshipping.com/1618033057455.jpg",
@@ -129,25 +129,25 @@
     "https://cf.cjdropshipping.com/1618110808198.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hitam",
+    "Colour": [
+     "Black",
      "Champagne",
-     "Putih Lusuh",
+     "Off-White",
      "Pink"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
      "XL"
     ]
    },
-   "desc": "Dres maxi potongan A, kain jatuh lembut. Mudah digayakan dengan tudung warna pastel."
+   "desc": "A-line maxi dress in a softly draping fabric. Easy to style with a pastel hijab."
   },
   {
    "id": "cj-1384757847102984192",
    "cat": "wanita",
-   "name": "Dres Satin Ruffle",
+   "name": "Satin Ruffle Dress",
    "price": 116.9,
    "compare": 169.9,
    "img": "https://cf.cjdropshipping.com/1618986748508.jpg",
@@ -158,13 +158,13 @@
     "https://cf.cjdropshipping.com/1618986748512.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kuning",
-     "Hitam",
-     "Biru",
-     "Hijau"
+    "Colour": [
+     "Yellow",
+     "Black",
+     "Blue",
+     "Green"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -172,12 +172,12 @@
      "2XL"
     ]
    },
-   "desc": "Dres satin lengan belon dengan ruffle di hujung kain. Ceria dan anggun."
+   "desc": "Satin dress with balloon sleeves and a ruffled hem. Cheerful and graceful."
   },
   {
    "id": "cj-1645050055981797376",
    "cat": "wanita",
-   "name": "Abaya Sulam Biru Diraja",
+   "name": "Royal Blue Embroidered Abaya",
    "price": 136.9,
    "compare": 198.9,
    "img": "https://cf.cjdropshipping.com/0a1e3d1d-2d95-428c-a6e6-cbd9418cedb7.jpg",
@@ -189,11 +189,11 @@
     "https://cf.cjdropshipping.com/45d7be60-b4ab-4bd1-b581-e7fd7cb271b2.jpg"
    ],
    "options": {
-    "Warna": [
-     "Biru",
-     "Coklat"
+    "Colour": [
+     "Blue",
+     "Brown"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -201,12 +201,12 @@
      "2XL"
     ]
    },
-   "desc": "Abaya biru diraja dengan sulaman emas di lengan dan dada. Pilihan anggun untuk raya dan kenduri."
+   "desc": "Royal blue abaya with gold embroidery on the sleeves and chest. An elegant pick for Raya and celebrations."
   },
   {
    "id": "cj-1775073120517361664",
    "cat": "wanita",
-   "name": "Kaftan Sulam Emas",
+   "name": "Gold Embroidered Kaftan",
    "price": 130.9,
    "compare": 189.9,
    "img": "https://cf.cjdropshipping.com/quick/product/9d80d671-5302-42de-abb0-aaeded007061.jpg",
@@ -221,23 +221,23 @@
     "https://cf.cjdropshipping.com/quick/product/bf0122ec-216c-4118-b424-536f7158d8cc.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Pink",
-     "Putih"
+     "White"
     ],
-    "Saiz": [
+    "Size": [
      "M",
      "L",
      "XL",
      "XXL"
     ]
    },
-   "desc": "Kaftan longgar bersulam emas. Selesa, menutup aurat dan nampak mewah."
+   "desc": "Relaxed kaftan with gold embroidery. Comfortable, modest and luxurious."
   },
   {
    "id": "cj-1912462726910201858",
    "cat": "wanita",
-   "name": "Kemeja Denim Lengan Panjang",
+   "name": "Long-Sleeve Denim Shirt",
    "price": 69.9,
    "compare": 101.9,
    "img": "https://cf.cjdropshipping.com/c3279d9d-25e9-4b0d-9466-ca3f941b9d07.png",
@@ -247,11 +247,11 @@
     "https://cf.cjdropshipping.com/dbdfef7b-3919-44ad-b59f-1fa29ab3e8dd.png"
    ],
    "options": {
-    "Warna": [
-     "Biru",
-     "Biru Gelap"
+    "Colour": [
+     "Blue",
+     "Dark Blue"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -260,12 +260,12 @@
      "3XL"
     ]
    },
-   "desc": "Kemeja denim lembut potongan longgar. Wajib ada dalam almari."
+   "desc": "Soft denim shirt in a relaxed fit. A wardrobe essential."
   },
   {
    "id": "cj-2509280841061629500",
    "cat": "wanita",
-   "name": "Dres Satin Krim Bertali Pinggang",
+   "name": "Belted Cream Satin Dress",
    "price": 98.9,
    "compare": 143.9,
    "img": "https://cf.cjdropshipping.com/quick/product/80c96150-5b08-478b-b7f4-436618f0e8a3.jpg",
@@ -276,22 +276,22 @@
     "https://cf.cjdropshipping.com/quick/product/32de8f2e-941e-4d17-8049-d088f5ad9f30.jpg"
    ],
    "options": {
-    "Warna": [
-     "Aprikot"
+    "Colour": [
+     "Apricot"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
      "XL"
     ]
    },
-   "desc": "Dres satin berkilat lembut dengan tali pinggang. Potongan labuh yang feminin."
+   "desc": "Softly lustrous satin dress with a belt. A feminine floor-length cut."
   },
   {
    "id": "cj-2608181359581612500",
    "cat": "wanita",
-   "name": "Blouse Butang Lengan Belon",
+   "name": "Balloon-Sleeve Button Blouse",
    "price": 65.9,
    "compare": 95.9,
    "img": "https://oss-cf.cjdropshipping.com/product/2026/08/18/13/3fea2af6-6878-4968-b68f-00f3be836655_fine.jpeg",
@@ -305,15 +305,15 @@
     "https://cf.cjdropshipping.com/quick/product/3a3e84cd-1e67-4d93-b3be-793a1c65432b.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Beige",
      "Pink",
-     "Biru Langit",
-     "Hitam",
-     "Hijau",
-     "Merah Wain"
+     "Sky Blue",
+     "Black",
+     "Green",
+     "Wine Red"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -324,12 +324,12 @@
      "5XL"
     ]
    },
-   "desc": "Blouse leher V dengan butang hiasan dan lengan belon. Santai tapi kemas."
+   "desc": "V-neck blouse with decorative buttons and balloon sleeves. Relaxed yet polished."
   },
   {
    "id": "cj-2511110441431619400",
    "cat": "wanita",
-   "name": "Dres Kembang Biru Gelap",
+   "name": "Navy Flared Dress",
    "price": 108.9,
    "compare": 157.9,
    "img": "https://cf.cjdropshipping.com/quick/product/baef9186-580b-4461-83df-a055d979bd5a.jpg",
@@ -339,24 +339,24 @@
     "https://cf.cjdropshipping.com/quick/product/c8ffe7c2-1016-4a67-83d9-99451fc8e459.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Merah Wain",
-     "Biru Gelap"
+    "Colour": [
+     "White",
+     "Wine Red",
+     "Dark Blue"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
      "XL"
     ]
    },
-   "desc": "Dres kembang lengan panjang, kolar V kecil. Kemas untuk ke pejabat atau majlis."
+   "desc": "Long-sleeve flared dress with a small V collar. Smart for the office or an event."
   },
   {
    "id": "cj-2511250821231600000",
    "cat": "wanita",
-   "name": "Blouse Renda Butang Mutiara",
+   "name": "Pearl-Button Lace Blouse",
    "price": 106.9,
    "compare": 155.9,
    "img": "https://cf.cjdropshipping.com/quick/product/7f196997-876a-4cea-80f7-c9c57a672e31.jpg",
@@ -367,10 +367,10 @@
     "https://cf.cjdropshipping.com/quick/product/1a60d4f2-8a5f-468e-8222-9f198dd0e505.jpg"
    ],
    "options": {
-    "Warna": [
-     "Aprikot"
+    "Colour": [
+     "Apricot"
     ],
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
@@ -378,64 +378,64 @@
      "XXL"
     ]
    },
-   "desc": "Blouse renda krim dengan butang mutiara. Lembut dan klasik."
+   "desc": "Cream lace blouse with pearl buttons. Soft and classic."
   },
   {
    "id": "cj-2505240225091618200",
    "cat": "wanita",
-   "name": "Dres Majlis Gaya Perancis",
+   "name": "French-Style Evening Dress",
    "price": 181.9,
    "compare": 263.9,
    "img": "https://cf.cjdropshipping.com/quick/product/fd336cad-382c-4a7f-9545-a8c7d4be8376.jpg",
    "images": [],
    "options": {
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
      "XL"
     ]
    },
-   "desc": "Dres anggun untuk majlis makan malam dan jamuan. Potongan elegan dan jatuh cantik."
+   "desc": "An elegant dress for dinners and receptions. Graceful cut with a beautiful drape."
   },
   {
    "id": "cj-2411260740131617800",
    "cat": "wanita",
-   "name": "Blouse Renda Lengan Kelawar",
+   "name": "Lace Batwing Blouse",
    "price": 58.9,
    "compare": 85.9,
    "img": "https://cf.cjdropshipping.com/quick/product/6e495514-3c0f-47f5-9f49-950128039067.jpg",
    "images": [],
    "options": {
-    "Saiz": [
+    "Size": [
      "Free Size"
     ]
    },
-   "desc": "Blouse renda ringan berlengan kelawar. Cantik dipadankan dengan seluar jeans, skirt atau dipakai berlapis."
+   "desc": "Lightweight lace blouse with batwing sleeves. Pairs well with jeans, skirts or layered looks."
   },
   {
    "id": "cj-striped-polo",
    "cat": "wanita",
-   "name": "Kemeja Belang Kolar Polo",
+   "name": "Striped Polo-Collar Shirt",
    "price": 75.9,
    "compare": 110.9,
    "img": "https://oss-cf.cjdropshipping.com/product/2025/03/07/14/77d41aab-d19f-4892-8a34-a06ac041e8a1.jpg",
    "images": [],
    "options": {
-    "Saiz": [
+    "Size": [
      "S",
      "M",
      "L",
      "XL"
     ]
    },
-   "desc": "Kemeja belang lengan panjang berkolar polo, potongan slim di pinggang. Kemas untuk ke pejabat.",
+   "desc": "Long-sleeve striped shirt with a polo collar, slim at the waist. Smart for the office.",
    "hidden": true
   },
   {
    "id": "cj-1381499671633072128",
    "cat": "beg",
-   "name": "Tote Besar Karamel",
+   "name": "Large Caramel Tote",
    "price": 51.9,
    "compare": 75.9,
    "img": "https://cf.cjdropshipping.com/1618209994128.jpg",
@@ -449,19 +449,19 @@
     "https://cf.cjdropshipping.com/1618209994143.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Khaki",
-     "Hitam",
-     "Coklat Muda",
-     "Coklat Gelap"
+     "Black",
+     "Light Brown",
+     "Dark Brown"
     ]
    },
-   "desc": "Tote besar muat laptop dan barang kerja. Warna karamel yang mudah dipadankan."
+   "desc": "Roomy tote that fits a laptop and work essentials. An easy-to-match caramel shade."
   },
   {
    "id": "cj-EE9858BD-2F01-438E-9FEC-9D19EB0085EE",
    "cat": "beg",
-   "name": "Beg Tangan Hijau Zaitun",
+   "name": "Olive Green Handbag",
    "price": 51.9,
    "compare": 75.9,
    "img": "https://cf.cjdropshipping.com/15579360/681160928877.jpg",
@@ -475,22 +475,22 @@
     "https://cf.cjdropshipping.com/15579360/1298747740105.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Pink",
-     "Hitam",
+     "Black",
      "Khaki",
-     "Merah",
-     "Hijau",
-     "Kelabu Gelap",
-     "Kelabu Muda"
+     "Red",
+     "Green",
+     "Dark Grey",
+     "Light Grey"
     ]
    },
-   "desc": "Beg tangan berstruktur dengan tali bahu boleh tanggal dan hiasan pom-pom."
+   "desc": "Structured handbag with a detachable shoulder strap and pom-pom charm."
   },
   {
    "id": "cj-1658338665216614400",
    "cat": "beg",
-   "name": "Beg Baldi Corak Klasik",
+   "name": "Classic Print Bucket Bag",
    "price": 71.9,
    "compare": 104.9,
    "img": "https://cf.cjdropshipping.com/0759d986-2011-422e-9792-8cfcd5890a43.jpg",
@@ -499,18 +499,18 @@
     "https://cf.cjdropshipping.com/e8bedd4d-cab1-4f37-9e88-5154e42256fd.jpg"
    ],
    "options": {
-    "Gaya": [
-     "Gaya 2",
-     "Gaya 3",
-     "Gaya 5"
+    "Style": [
+     "Style 2",
+     "Style 3",
+     "Style 5"
     ]
    },
-   "desc": "Beg baldi bercorak dengan tali lebar gaya moden. Muat barang harian."
+   "desc": "Printed bucket bag with a wide modern strap. Fits your daily essentials."
   },
   {
    "id": "cj-1401853411808382976",
    "cat": "beg",
-   "name": "Beg Sling Quilted Rantai",
+   "name": "Quilted Chain Sling Bag",
    "price": 73.9,
    "compare": 107.9,
    "img": "https://cf.cjdropshipping.com/1623062727199.jpg",
@@ -523,17 +523,17 @@
     "https://cf.cjdropshipping.com/1623062721536.jpg"
    ],
    "options": {
-    "Warna": [
-     "Merah Wain",
-     "Hitam"
+    "Colour": [
+     "Wine Red",
+     "Black"
     ]
    },
-   "desc": "Beg sling quilted dengan tali rantai. Sesuai untuk majlis dan jalan-jalan."
+   "desc": "Quilted sling bag with a chain strap. Perfect for events and days out."
   },
   {
    "id": "cj-136EA719-B157-427E-84BA-F124076D203D",
    "cat": "beg",
-   "name": "Beg Pelana Mini",
+   "name": "Mini Saddle Bag",
    "price": 36.9,
    "compare": 53.9,
    "img": "https://cf.cjdropshipping.com/2044/2126296691163.jpg",
@@ -547,20 +547,20 @@
     "https://cf.cjdropshipping.com/2044/2985135420285.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kelabu",
-     "Merah",
-     "Hitam",
+    "Colour": [
+     "Grey",
+     "Red",
+     "Black",
      "Pink",
-     "Coklat"
+     "Brown"
     ]
    },
-   "desc": "Beg pelana kecil berwarna tan. Ringan dan comel untuk dibawa ke mana-mana."
+   "desc": "Small saddle bag in tan. Light and cute to take anywhere."
   },
   {
    "id": "cj-0B87C68C-9C41-494C-ACF2-7A054D522F51",
    "cat": "beg",
-   "name": "Beg Baldi Kulit Coklat",
+   "name": "Brown Leather Bucket Bag",
    "price": 69.9,
    "compare": 101.9,
    "img": "https://cf.cjdropshipping.com/20200928/1577213845522.jpg",
@@ -574,21 +574,21 @@
     "https://cf.cjdropshipping.com/20200928/463169152430.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hitam",
-     "Hijau",
-     "Coklat"
+    "Colour": [
+     "Black",
+     "Green",
+     "Brown"
     ],
-    "Saiz": [
+    "Size": [
      "S"
     ]
    },
-   "desc": "Beg baldi kulit PU dengan tali sling. Gaya vintaj."
+   "desc": "PU leather bucket bag with a sling strap. Vintage style."
   },
   {
    "id": "cj-A460111B-0496-4D6C-BC86-958C87A81C71",
    "cat": "beg",
-   "name": "Beg Tangan Rose Klasik",
+   "name": "Classic Rose Handbag",
    "price": 84.9,
    "compare": 123.9,
    "img": "https://cf.cjdropshipping.com/203207/285513987083.jpg",
@@ -602,21 +602,21 @@
     "https://cf.cjdropshipping.com/203207/1374535786072.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kelabu Muda",
-     "Pink Rose",
-     "Hitam",
-     "Merah Wain",
-     "Ungu",
-     "Biru Navy"
+    "Colour": [
+     "Light Grey",
+     "Rose Pink",
+     "Black",
+     "Wine Red",
+     "Purple",
+     "Navy"
     ]
    },
-   "desc": "Beg tangan berstruktur warna rose dengan hiasan logam emas."
+   "desc": "Structured rose-coloured handbag with gold metal details."
   },
   {
    "id": "cj-2506210812241619900",
    "cat": "beg",
-   "name": "Beg Boston Merah Wain",
+   "name": "Wine Red Boston Bag",
    "price": 65.9,
    "compare": 95.9,
    "img": "https://cf.cjdropshipping.com/quick/product/e60ebd35-535a-43ff-88c1-c171f8d1e8b1.jpg",
@@ -627,20 +627,20 @@
     "https://cf.cjdropshipping.com/quick/product/52cd7d51-2db7-49c6-bb06-78d31ba10dbe.jpg"
    ],
    "options": {
-    "Warna": [
-     "Merah Keunguan",
+    "Colour": [
+     "Plum Red",
      "Khaki",
-     "Putih",
-     "Hijau",
-     "Hitam"
+     "White",
+     "Green",
+     "Black"
     ]
    },
-   "desc": "Beg Boston kulit PU berkilat, warna merah wain yang mewah."
+   "desc": "Glossy PU leather Boston bag in a rich wine red."
   },
   {
    "id": "cj-2610060321051628200",
    "cat": "beg",
-   "name": "Beg Tangan Corak Buaya",
+   "name": "Croc-Effect Handbag",
    "price": 95.9,
    "compare": 139.9,
    "img": "https://oss-cf.cjdropshipping.com/product/2026/10/06/03/54c9928d-4531-44a4-b494-650e32dfda14.jpg",
@@ -654,23 +654,23 @@
     "https://oss-cf.cjdropshipping.com/product/2026/10/06/03/60b0ad6f-f1f0-47c4-a81f-0304090e9c0d.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kelabu",
-     "Hitam",
+    "Colour": [
+     "Grey",
+     "Black",
      "Khaki",
-     "Merah Burgundy",
-     "Kopi",
-     "Kuning",
-     "Putih Bercorak",
-     "Hitam Putih"
+     "Burgundy",
+     "Coffee",
+     "Yellow",
+     "Patterned White",
+     "Black & White"
     ]
    },
-   "desc": "Beg tangan tekstur buaya kelabu. Nampak mewah dan profesional."
+   "desc": "Grey croc-textured handbag. Looks luxurious and professional."
   },
   {
    "id": "cj-2512310256181638000",
    "cat": "beg",
-   "name": "Set Beg Tangan & Dompet",
+   "name": "Handbag & Purse Set",
    "price": 71.9,
    "compare": 104.9,
    "img": "https://cf.cjdropshipping.com/quick/product/5f4264f9-b6ac-4899-aa99-1d9eb753e22f.jpg",
@@ -684,23 +684,23 @@
     "https://cf.cjdropshipping.com/quick/product/f200d015-ccdb-4ff8-a6c2-a3a866c9517c.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hitam",
+    "Colour": [
+     "Black",
      "Khaki",
-     "Merah Keunguan",
-     "Khaki Muda",
-     "Coklat Kekuningan",
-     "Biru",
+     "Plum Red",
+     "Light Khaki",
+     "Tan",
+     "Blue",
      "Pink",
-     "Hijau"
+     "Green"
     ]
    },
-   "desc": "Set beg tangan dua tona bersama dompet kecil. Nilai terbaik."
+   "desc": "Two-tone handbag set with a matching small purse. Great value."
   },
   {
    "id": "cj-FCC62DBF-994A-402D-9746-FA9C8F26939E",
    "cat": "kasut",
-   "name": "Sneakers Jaring Ringan",
+   "name": "Lightweight Mesh Sneakers",
    "price": 72.9,
    "compare": 105.9,
    "img": "https://cf.cjdropshipping.com/2043/23317126690746.png",
@@ -714,32 +714,32 @@
     "https://cf.cjdropshipping.com/203001/17717143473870.png"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Pink Kelabu",
-     "Hijau Kelabu",
-     "Hitam",
-     "Ungu"
+    "Colour": [
+     "White",
+     "Dusty Pink",
+     "Sage Green",
+     "Black",
+     "Purple"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42",
-     "43",
-     "44"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43",
+     "EU 44"
     ]
    },
-   "desc": "Sneakers jaring bernafas, sangat ringan. Kasut paling laris untuk jalan jauh."
+   "desc": "Breathable mesh sneakers, incredibly light. Our best-selling shoe for long walks."
   },
   {
    "id": "cj-1379994066166616064",
    "cat": "kasut",
-   "name": "Flat Manik Berkilau",
+   "name": "Sparkly Beaded Flats",
    "price": 74.9,
    "compare": 108.9,
    "img": "https://cf.cjdropshipping.com/1617850943947.jpg",
@@ -751,29 +751,29 @@
     "https://cf.cjdropshipping.com/1617850943926.jpg"
    ],
    "options": {
-    "Warna": [
-     "Hijau",
-     "Hitam",
+    "Colour": [
+     "Green",
+     "Black",
      "Pink"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42",
-     "43"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
     ]
    },
-   "desc": "Kasut flat berhias manik berkilau. Sesuai untuk majlis dan raya."
+   "desc": "Flats decorated with sparkling beads. Perfect for events and Raya."
   },
   {
    "id": "cj-1570586142192848896",
    "cat": "kasut",
-   "name": "Sneakers Platform Ombak",
+   "name": "Wave Platform Sneakers",
    "price": 85.9,
    "compare": 124.9,
    "img": "https://cf.cjdropshipping.com/b8cb0d38-056f-45f9-bd14-3312817bb398.jpg",
@@ -784,29 +784,29 @@
     "https://cf.cjdropshipping.com/477efe81-0bfb-468e-9a4b-68571af6b9bc.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Hitam",
-     "Putih Gading",
-     "Biru Navy"
+    "Colour": [
+     "White",
+     "Black",
+     "Ivory",
+     "Navy"
     ],
-    "Saiz": [
-     "Size36",
-     "Size37",
-     "Size38",
-     "Size39",
-     "Size40",
-     "Size41",
-     "Size42",
-     "Size43"
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
     ]
    },
-   "desc": "Sneakers tapak tebal dengan corak ombak. Tambah ketinggian dengan selesa."
+   "desc": "Chunky-sole sneakers with a wave pattern. Adds height in comfort."
   },
   {
    "id": "cj-1396743773450539008",
    "cat": "kasut",
-   "name": "Sandal Pad Empuk",
+   "name": "Cushioned Strap Sandals",
    "price": 85.9,
    "compare": 124.9,
    "img": "https://cf.cjdropshipping.com/1621844551437.jpg",
@@ -817,31 +817,31 @@
     "https://cf.cjdropshipping.com/1621844538451.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Hitam",
+    "Colour": [
+     "White",
+     "Black",
      "Khaki",
-     "Merah",
-     "Kelabu"
+     "Red",
+     "Grey"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42",
-     "43"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
     ]
    },
-   "desc": "Sandal pad empuk dengan tali velcro. Selesa untuk harian."
+   "desc": "Cushioned sandals with velcro straps. Comfortable for every day."
   },
   {
    "id": "cj-1603271079639273472",
    "cat": "kasut",
-   "name": "Sneakers Krim Keemasan",
+   "name": "Cream & Gold Sneakers",
    "price": 79.9,
    "compare": 115.9,
    "img": "https://cf.cjdropshipping.com/252f56b6-46af-4f85-923c-d20df22d4226.jpg",
@@ -852,28 +852,28 @@
     "https://cf.cjdropshipping.com/d7cffd86-82f0-4b75-806f-f6edcdac0677.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Hitam",
-     "Aprikot"
+    "Colour": [
+     "White",
+     "Black",
+     "Apricot"
     ],
-    "Saiz": [
-     "Size36",
-     "Size37",
-     "Size38",
-     "Size39",
-     "Size40",
-     "Size41",
-     "Size42",
-     "Size43"
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
     ]
    },
-   "desc": "Sneakers krim dengan aksen emas. Cantik dipadankan dengan jubah atau seluar."
+   "desc": "Cream sneakers with gold accents. Look great with an abaya or trousers."
   },
   {
    "id": "cj-1400710536244629504",
    "cat": "kasut",
-   "name": "Selipar Silang Berjalur",
+   "name": "Striped Cross-Strap Slides",
    "price": 63.9,
    "compare": 92.9,
    "img": "https://cf.cjdropshipping.com/1622790158203.jpg",
@@ -886,28 +886,28 @@
     "https://cf.cjdropshipping.com/1622790158213.jpg"
    ],
    "options": {
-    "Warna": [
-     "Biru",
-     "Corak Harimau Bintang"
+    "Colour": [
+     "Blue",
+     "Leopard Print"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42",
-     "43"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
     ]
    },
-   "desc": "Selipar tali silang berjalur warna-warni. Santai dan selesa."
+   "desc": "Colourful striped cross-strap slides. Casual and comfy."
   },
   {
    "id": "cj-C0DB7991-4DA1-4495-9443-61F0C09B4465",
    "cat": "kasut",
-   "name": "Sneakers Pink Putih",
+   "name": "Pink & White Sneakers",
    "price": 66.9,
    "compare": 97.9,
    "img": "https://cf.cjdropshipping.com/15985440/1113485217759.jpg",
@@ -921,27 +921,27 @@
     "https://cf.cjdropshipping.com/20200828/14593077126700.jpg"
    ],
    "options": {
-    "Warna": [
-     "Merah Rose",
-     "Pink Kelabu",
-     "Biru",
-     "Putih Pink"
+    "Colour": [
+     "Rose Red",
+     "Dusty Pink",
+     "Blue",
+     "Pink & White"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40"
     ]
    },
-   "desc": "Sneakers putih dengan aksen pink lembut. Ringan dan ceria."
+   "desc": "White sneakers with soft pink accents. Light and cheerful."
   },
   {
    "id": "cj-1392097608209666048",
    "cat": "kasut",
-   "name": "Flat Riben Klasik",
+   "name": "Classic Bow Flats",
    "price": 74.9,
    "compare": 108.9,
    "img": "https://cf.cjdropshipping.com/1620736699024.jpg",
@@ -952,29 +952,29 @@
     "https://cf.cjdropshipping.com/1620736699001.jpg"
    ],
    "options": {
-    "Warna": [
-     "Merah",
-     "Coklat",
+    "Colour": [
+     "Red",
+     "Brown",
      "Khaki",
      "Pink"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40",
-     "41",
-     "42"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42"
     ]
    },
-   "desc": "Kasut flat suede dengan riben kecil. Klasik dan lembut di kaki."
+   "desc": "Suede flats with a small bow. Classic and soft on the feet."
   },
   {
    "id": "cj-1561900968571719680",
    "cat": "kasut",
-   "name": "Loafer Lembut Silang",
+   "name": "Soft Cross-Strap Loafers",
    "price": 76.9,
    "compare": 111.9,
    "img": "https://cf.cjdropshipping.com/f16aea3d-e29c-4109-8c6e-a90a76dfb16d.jpg",
@@ -989,37 +989,37 @@
     "https://cf.cjdropshipping.com/2a60025a-3609-45c6-a8cb-66b20491fc38.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih",
-     "Kuning",
-     "Merah",
-     "Hijau",
-     "Hitam",
-     "Biru",
+    "Colour": [
+     "White",
+     "Yellow",
+     "Red",
+     "Green",
+     "Black",
+     "Blue",
      "Beige",
-     "Kelabu",
-     "Kopi",
-     "Merah Wain",
-     "Biru Muda"
+     "Grey",
+     "Coffee",
+     "Wine Red",
+     "Light Blue"
     ],
-    "Saiz": [
-     "Size36",
-     "Size37",
-     "Size38",
-     "Size39",
-     "Size40",
-     "Size41",
-     "Size42",
-     "Size43",
-     "Size44"
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43",
+     "EU 44"
     ]
    },
-   "desc": "Loafer kulit lembut tapak getah. Selesa dipakai sepanjang hari."
+   "desc": "Soft leather loafers with rubber soles. Comfortable all day long."
   },
   {
    "id": "cj-2511290148571636500",
    "cat": "kasut",
-   "name": "Loafer Buckle Hitam",
+   "name": "Black Buckle Loafers",
    "price": 59.9,
    "compare": 86.9,
    "img": "https://cf.cjdropshipping.com/quick/product/ed332bd5-9452-41e3-bab0-6748abb20086.jpg",
@@ -1030,25 +1030,25 @@
     "https://oss-cf.cjdropshipping.com/product/2025/11/29/01/28950df8-efd0-4592-95eb-84a14bce2be5.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Beige",
-     "Hitam"
+     "Black"
     ],
-    "Saiz": [
-     "35",
-     "36",
-     "37",
-     "38",
-     "39",
-     "40"
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40"
     ]
    },
-   "desc": "Loafer hitam dengan buckle logam. Kemas untuk ke pejabat."
+   "desc": "Black loafers with a metal buckle. Smart for the office."
   },
   {
    "id": "cj-C3E6F7E9-F1E6-4CE8-BDB3-971F25CEEB93",
    "cat": "kanak",
-   "name": "Romper Arnab Bayi",
+   "name": "Bunny Baby Romper",
    "price": 76.9,
    "compare": 111.9,
    "img": "https://cf.cjdropshipping.com/15143040/5115849223_1911256650.jpg",
@@ -1059,24 +1059,24 @@
     "https://cf.cjdropshipping.com/15143040/3388085012_1911256650.jpg"
    ],
    "options": {
-    "Warna": [
-     "Biru",
+    "Colour": [
+     "Blue",
      "Pink",
-     "Kelabu"
+     "Grey"
     ],
-    "Saiz": [
+    "Size": [
      "66cm",
      "73cm",
      "80cm",
      "90cm"
     ]
    },
-   "desc": "Romper hangat bertelinga arnab. Paling laris untuk bayi."
+   "desc": "Warm romper with bunny ears. Our best seller for babies."
   },
   {
    "id": "cj-1384011189276774400",
    "cat": "kanak",
-   "name": "Set Blazer Budak Lelaki",
+   "name": "Boys' Blazer Set",
    "price": 62.9,
    "compare": 91.9,
    "img": "https://cf.cjdropshipping.com/1618806201104.jpg",
@@ -1087,24 +1087,24 @@
     "https://cf.cjdropshipping.com/1618806251957.jpg"
    ],
    "options": {
-    "Warna": [
-     "Merah",
-     "Biru Navy",
-     "Kelabu"
+    "Colour": [
+     "Red",
+     "Navy",
+     "Grey"
     ],
-    "Saiz": [
+    "Size": [
      "80cm",
      "90cm",
      "100cm",
      "110cm"
     ]
    },
-   "desc": "Set blazer, kemeja dan seluar dengan tali leher kupu-kupu. Segak untuk majlis."
+   "desc": "Blazer, shirt and trousers with a bow tie. Dapper for special occasions."
   },
   {
    "id": "cj-1358754607580450816",
    "cat": "kanak",
-   "name": "Set Pijama Kaktus",
+   "name": "Cactus Pyjama Set",
    "price": 46.9,
    "compare": 68.9,
    "img": "https://cf.cjdropshipping.com/1612787211676.jpg",
@@ -1118,19 +1118,19 @@
     "https://cf.cjdropshipping.com/1612787211997.jpg"
    ],
    "options": {
-    "Warna": [
-     "Corak A",
-     "Corak B",
-     "Corak C",
-     "Corak D",
-     "Corak E",
-     "Corak F",
-     "Corak G",
-     "Corak H",
-     "Corak I",
-     "Corak J"
+    "Colour": [
+     "Pattern A",
+     "Pattern B",
+     "Pattern C",
+     "Pattern D",
+     "Pattern E",
+     "Pattern F",
+     "Pattern G",
+     "Pattern H",
+     "Pattern I",
+     "Pattern J"
     ],
-    "Saiz": [
+    "Size": [
      "73cm",
      "80cm",
      "90cm",
@@ -1138,12 +1138,12 @@
      "110cm"
     ]
    },
-   "desc": "Set pijama kapas lembut bercorak kaktus untuk si kecil."
+   "desc": "Soft cotton pyjama set with a cactus print for little ones."
   },
   {
    "id": "cj-1427459775108616192",
    "cat": "kanak",
-   "name": "Romper Bayi Krim",
+   "name": "Cream Baby Romper",
    "price": 68.9,
    "compare": 99.9,
    "img": "https://cf.cjdropshipping.com/13ce446c-d82a-4c72-a4d0-fa4b2c215b5f.jpg",
@@ -1154,23 +1154,23 @@
     "https://cf.cjdropshipping.com/0aee11cb-7c2b-409a-b77a-e04ec55984dc.jpg"
    ],
    "options": {
-    "Warna": [
-     "Aprikot",
-     "Kopi"
+    "Colour": [
+     "Apricot",
+     "Coffee"
     ],
-    "Saiz": [
+    "Size": [
      "66cm",
      "73cm",
      "80cm",
      "90cm"
     ]
    },
-   "desc": "Romper lembut warna neutral, sesuai untuk bayi lelaki dan perempuan."
+   "desc": "Soft romper in a neutral shade, suitable for baby boys and girls."
   },
   {
    "id": "cj-1365609602070220800",
    "cat": "kanak",
-   "name": "Dres Bunga & Topi Si Kecil",
+   "name": "Floral Dress & Hat Set",
    "price": 66.9,
    "compare": 97.9,
    "img": "https://cf.cjdropshipping.com/1614421570696.jpg",
@@ -1181,22 +1181,22 @@
     "https://cf.cjdropshipping.com/1614421570448.jpg"
    ],
    "options": {
-    "Warna": [
-     "Ungu"
+    "Colour": [
+     "Purple"
     ],
-    "Saiz": [
+    "Size": [
      "73cm",
      "80cm",
      "90cm",
      "100cm"
     ]
    },
-   "desc": "Dres bunga dengan riben, siap dengan topi padanan. Comel untuk bergambar."
+   "desc": "Floral dress with a ribbon and a matching hat. Adorable for photos."
   },
   {
    "id": "cj-195A6AA6-8ABB-47DC-B2AB-03C85C2D6393",
    "cat": "kanak",
-   "name": "Gaun Renda Biru Puteri",
+   "name": "Blue Lace Princess Gown",
    "price": 89.9,
    "compare": 130.9,
    "img": "https://cf.cjdropshipping.com/15096384/3185560091_1319078801.400x400.jpg",
@@ -1210,18 +1210,18 @@
     "https://cf.cjdropshipping.com/15096384/3308569386_1319078801.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Champagne",
-     "Biru Navy",
-     "Merah",
-     "Putih",
-     "Biru",
-     "Hitam",
-     "Ungu",
-     "Biru Langit",
-     "Merah Wain"
+     "Navy",
+     "Red",
+     "White",
+     "Blue",
+     "Black",
+     "Purple",
+     "Sky Blue",
+     "Wine Red"
     ],
-    "Saiz": [
+    "Size": [
      "70cm",
      "80cm",
      "90cm",
@@ -1232,12 +1232,12 @@
      "160cm"
     ]
    },
-   "desc": "Gaun renda biru berkilau untuk majlis dan hari jadi."
+   "desc": "Sparkly blue lace gown for parties and birthdays."
   },
   {
    "id": "cj-1648508598328242176",
    "cat": "kanak",
-   "name": "Set Vest Kelabu Budak Lelaki",
+   "name": "Boys' Grey Vest Set",
    "price": 102.9,
    "compare": 149.9,
    "img": "https://cf.cjdropshipping.com/quick/product/00b917a7-95d8-4cff-9d4e-9a1924889aae.jpg",
@@ -1252,21 +1252,21 @@
     "https://cf.cjdropshipping.com/796c12fc-e413-4617-9c9f-d54640986f72.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kelabu",
-     "Biru Muda",
-     "Kuning Muda",
-     "Gaya 1",
-     "Gaya 2",
-     "Gaya 3",
-     "Gaya 4",
-     "Gaya 5",
-     "Gaya 6",
-     "Gaya 7",
-     "Gaya 8",
-     "Gaya 9"
+    "Colour": [
+     "Grey",
+     "Light Blue",
+     "Light Yellow",
+     "Style 1",
+     "Style 2",
+     "Style 3",
+     "Style 4",
+     "Style 5",
+     "Style 6",
+     "Style 7",
+     "Style 8",
+     "Style 9"
     ],
-    "Saiz (tinggi)": [
+    "Size (height)": [
      "70cm",
      "80cm",
      "90cm",
@@ -1276,12 +1276,12 @@
      "130cm"
     ]
    },
-   "desc": "Set kemeja, vest dan seluar berjalur. Kemas untuk raya dan kenduri."
+   "desc": "Shirt, vest and striped trousers set. Smart for Raya and family events."
   },
   {
    "id": "cj-1390953059424800768",
    "cat": "kanak",
-   "name": "Romper Polka Bayi",
+   "name": "Polka Dot Baby Romper",
    "price": 94.9,
    "compare": 137.9,
    "img": "https://cf.cjdropshipping.com/1620463892794.jpg",
@@ -1295,22 +1295,22 @@
     "https://cf.cjdropshipping.com/1620463892800.jpg"
    ],
    "options": {
-    "Warna": [
-     "Seperti Gambar"
+    "Colour": [
+     "As Pictured"
     ],
-    "Saiz": [
+    "Size": [
      "66cm",
      "73cm",
      "80cm",
      "90cm"
     ]
    },
-   "desc": "Romper polka dot dengan riben di kepala. Comel untuk bergambar."
+   "desc": "Polka dot romper with a ribbon headband. Adorable for photos."
   },
   {
    "id": "cj-F45DE7F8-0B46-4CA4-AC12-FF0DCB39CFDB",
    "cat": "kanak",
-   "name": "Gaun Tutu Kembang",
+   "name": "Flared Tutu Dress",
    "price": 91.9,
    "compare": 133.9,
    "img": "https://cf.cjdropshipping.com/20200728/4748523606523.jpg",
@@ -1318,12 +1318,12 @@
     "https://cf.cjdropshipping.com/20200728/254044656985.jpg"
    ],
    "options": {
-    "Warna": [
-     "Biru Muda",
+    "Colour": [
+     "Light Blue",
      "Pink",
-     "Merah"
+     "Red"
     ],
-    "Saiz": [
+    "Size": [
      "110cm",
      "120cm",
      "130cm",
@@ -1332,12 +1332,12 @@
      "160cm"
     ]
    },
-   "desc": "Gaun tutu kembang dengan hiasan bunga. Pilihan majlis si kecil."
+   "desc": "Full tutu dress with floral details. A party favourite for little ones."
   },
   {
    "id": "cj-2602241131441634900",
    "cat": "kanak",
-   "name": "Set Polo Sukan Kanak-kanak",
+   "name": "Kids' Sporty Polo Set",
    "price": 51.9,
    "compare": 75.9,
    "img": "https://cf.cjdropshipping.com/quick/product/db8dd961-cb4c-4636-9cde-646376fdce7a.jpg",
@@ -1348,12 +1348,12 @@
     "https://cf.cjdropshipping.com/quick/product/c653ab41-8cc7-42e3-a88d-97996219bc9d.jpg"
    ],
    "options": {
-    "Warna": [
-     "Kelabu",
-     "Biru Navy (huruf C)",
-     "Biru Navy"
+    "Colour": [
+     "Grey",
+     "Navy (letter C)",
+     "Navy"
     ],
-    "Saiz (tinggi)": [
+    "Size (height)": [
      "90cm",
      "100cm",
      "110cm",
@@ -1361,12 +1361,12 @@
      "130cm"
     ]
    },
-   "desc": "Set polo dan seluar pendek. Selesa untuk bermain."
+   "desc": "Polo top and shorts set. Comfortable for play."
   },
   {
    "id": "cj-1661661683774926848",
    "cat": "kanak",
-   "name": "Set Baju Tidur Kanak-kanak",
+   "name": "Kids' Pyjama Set",
    "price": 58.9,
    "compare": 85.9,
    "img": "https://cf.cjdropshipping.com/2936bbb9-f972-462f-9fe8-757dafcb1560.jpg",
@@ -1378,13 +1378,13 @@
     "https://cf.cjdropshipping.com/c037d9ab-fdca-4d7f-bddd-2f4a3ddfb5b3.jpg"
    ],
    "options": {
-    "Warna": [
+    "Colour": [
      "Dinosaur",
-     "Singa & Zebra",
-     "Singa & Buaya",
-     "Gajah Kecil"
+     "Lion & Zebra",
+     "Lion & Crocodile",
+     "Little Elephant"
     ],
-    "Saiz": [
+    "Size": [
      "80cm",
      "90cm",
      "100cm",
@@ -1394,12 +1394,12 @@
      "140cm"
     ]
    },
-   "desc": "Set baju tidur kain lembut bercorak comel."
+   "desc": "Soft-fabric pyjama set with a cute print."
   },
   {
    "id": "cj-1410102635155034112",
    "cat": "kanak",
-   "name": "Dres Polka Dot Kanak-kanak",
+   "name": "Kids' Polka Dot Dress",
    "price": 57.9,
    "compare": 83.9,
    "img": "https://cf.cjdropshipping.com/d55ea833-be08-4f5c-9bc1-73f0506b1697.jpg",
@@ -1412,10 +1412,10 @@
     "https://cf.cjdropshipping.com/fb9a9692-d8b1-44ba-8f4b-893ae03e59de.jpg"
    ],
    "options": {
-    "Warna": [
-     "Putih Gading"
+    "Colour": [
+     "Ivory"
     ],
-    "Saiz": [
+    "Size": [
      "90cm",
      "100cm",
      "110cm",
@@ -1424,7 +1424,7 @@
      "140cm"
     ]
    },
-   "desc": "Dres polka dot ringkas dan selesa untuk harian."
+   "desc": "Simple, comfortable polka dot dress for every day."
   }
  ],
  "hero": "cj-1384759434374418432"
