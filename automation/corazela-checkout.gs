@@ -148,6 +148,7 @@ function doPost(e) {
 /** Pelanggan kembali dari Stripe -> sahkan bayaran dengan Stripe sendiri */
 function doGet(e) {
   var sid = (e.parameter && e.parameter.sid) || '';
+  if (!sid && typeof adminPage_ === 'function' && isOwner_()) return adminPage_();   // admin.gs: pemilik sahaja
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) return json_({ paid: false });
   try {
     var s = stripe_('get', '/checkout/sessions/' + sid);
