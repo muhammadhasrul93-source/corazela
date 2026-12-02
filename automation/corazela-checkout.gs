@@ -41,7 +41,13 @@ function sheet_() {
 
 function stripe_(method, path, params) {
   var opt = { method: method, headers: { Authorization: 'Bearer ' + prop_('STRIPE_SK') }, muteHttpExceptions: true };
-  if (params) opt.payload = params;
+  if (params) {   // UrlFetchApp menukar nombor kepada "1.0" — hantar sebagai teks integer
+    opt.payload = {};
+    Object.keys(params).forEach(function (k) {
+      var v = params[k];
+      opt.payload[k] = typeof v === 'number' ? String(Math.round(v)) : v;
+    });
+  }
   var res = UrlFetchApp.fetch('https://api.stripe.com/v1' + path, opt);
   var out = JSON.parse(res.getContentText());
   if (res.getResponseCode() >= 300) throw new Error((out.error && out.error.message) || 'Stripe error');
