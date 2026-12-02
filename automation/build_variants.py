@@ -15,7 +15,11 @@ def norm_size(s):
     s=str(s); m=re.fullmatch(r'(?:size|eu)?\s*(\d{2})',s.strip(),re.I)
     return 'EU '+m.group(1) if m and 30<=int(m.group(1))<=46 else s
 KEYMAP={'colour':'color','size':'size','size (height)':'size','style':'style'}
-GEN={'navyblue':'Navy','gray':'Grey','redwine':'Wine Red','purplishred':'Plum Red','yellowishbrown':'Tan','greypink':'Dusty Pink',
+GEN={'browncoffeecolor':'Coffee Brown','beanpink':'Dusty Pink','letterdbrown':'Brown (D charm)','letterdblack':'Black (D charm)',
+ 'letterdbeige':'Beige (D charm)','beansand':'Sand','gingerye':'Ginger Yellow','slabstonegray':'Stone Grey','caramelcolor':'Caramel','armygreen':'Army Green',
+ 'khakiset':'Khaki (2-piece set)','whiteset':'White (2-piece set)','blackset':'Black (2-piece set)','indigosuit':'Indigo','greysuit':'Grey','greensuit':'Green',
+ 'lotusrootflour':'Lavender Pink','lightgraywithbrown':'Light Grey & Brown','beigewithblue':'Beige & Blue','beigewithbrown':'Beige & Brown','xxl':'2XL',
+ 'navyblue':'Navy','gray':'Grey','redwine':'Wine Red','purplishred':'Plum Red','yellowishbrown':'Tan','greypink':'Dusty Pink',
  'greygreen':'Sage Green','leopard':'Leopard Print','photocolor':'As Pictured','blackandwhite':'Black & White','whiteprint':'Patterned White',
  'rubberpowder':'Rose Pink','drakblue':'Dark Blue','beigeapricot':'Apricot','whitepink':'Pink & White','lotusrootpurple':'Lavender',
  'dinosaurparadise':'Dinosaur','littleelephantpiglet':'Little Elephant','graycletterset':'Grey','navybluecletterset':'Navy (letter C)'}
@@ -24,7 +28,10 @@ def SYN(rv, dvals):
     if k in GEN: return GEN[k]
     m=re.fullmatch(r'(\d+)\s*style',str(rv).strip(),re.I)
     if m: return 'Style '+m.group(1)
-    if re.fullmatch(r'[A-J]',str(rv).strip()): return 'Pattern '+str(rv).strip()
+    if re.fullmatch(r'[A-J]',str(rv).strip()):
+        return ('Style ' if 'Style '+str(rv).strip() in dvals else 'Pattern ')+str(rv).strip()
+    m2=re.fullmatch(r'(?:size)?\s*(\d{2})\.?',str(rv).strip(),re.I)
+    if m2 and 'EU '+m2.group(1) in dvals: return 'EU '+m2.group(1)
     if k in ('offwhite','bleaching'):
         for c in ('Off-White','Ivory'):
             if c in dvals: return c
@@ -47,6 +54,7 @@ for p in d['products']:
     vmap={}
     for v in r['variants']:
         parts=str(v['key'] or '').split('-')
+        if any(x.strip().lower() in ('2pcs','gxy') for x in parts): continue
         combo={}
         ok=True
         for dk,dvals in opts.items():

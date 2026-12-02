@@ -4,7 +4,7 @@
   const app = $("#app");
   const RM = n => C.currency + " " + Number(n).toFixed(2);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ICONS = { wanita: "👗", beg: "👜", kasut: "👠", kanak: "🧸" };
+  const ICONS = { wanita: "👗", beg: "👜", dompet: "👛", kasut: "👠", kanak: "🧸" };
   const NEGERI = ["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Perak","Perlis","Pulau Pinang","Selangor","Terengganu","W.P. Kuala Lumpur","W.P. Putrajaya","Sabah","Sarawak","W.P. Labuan"];
   const EAST = ["Sabah", "Sarawak", "W.P. Labuan"];
 

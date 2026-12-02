@@ -53,7 +53,8 @@ button{font:inherit;cursor:pointer}
 .sec-h{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:12px}
 .sec-h h2{font-size:clamp(30px,4vw,40px);color:var(--plum);font-weight:600}
 .sec-h a{font-size:14px;color:var(--plum);font-weight:600}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:960px){.cats{grid-template-columns:repeat(3,1fr)}}
 .cat{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(170deg,var(--blush),var(--rose));display:flex;align-items:flex-end;padding:18px;transition:.25s}
 .cat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

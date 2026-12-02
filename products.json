@@ -1,15 +1,20 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "categories": [
   {
    "id": "wanita",
    "name": "Women's Fashion",
-   "blurb": "Dresses, blouses & everyday shirts"
+   "blurb": "Abayas, dresses & blouses"
   },
   {
    "id": "beg",
    "name": "Handbags",
    "blurb": "Totes, slings & clutches"
+  },
+  {
+   "id": "dompet",
+   "name": "Wallets",
+   "blurb": "Long wallets, clutches & phone purses"
   },
   {
    "id": "kasut",
@@ -23,6 +28,1224 @@
   }
  ],
  "products": [
+  {
+   "id": "cj-3D2C4D51-4249-4255-AB8E-4205CA989149",
+   "cat": "beg",
+   "name": "Structured Top-Handle Handbag",
+   "price": 87.9,
+   "compare": 127.9,
+   "img": "https://cf.cjdropshipping.com/2062/1830415991520.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2062/828463580265.jpg",
+    "https://cf.cjdropshipping.com/2062/309583560322.jpg",
+    "https://cf.cjdropshipping.com/2062/4644480133932.jpg",
+    "https://cf.cjdropshipping.com/2062/776068015476.jpg",
+    "https://cf.cjdropshipping.com/2062/1032653609968.jpg",
+    "https://cf.cjdropshipping.com/2062/1803992081489.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Pink",
+     "Wine Red",
+     "Black",
+     "White"
+    ]
+   },
+   "desc": "Structured handbag with a top handle and detachable shoulder strap. Polished enough for work and weekends."
+  },
+  {
+   "id": "cj-1401768254007021568",
+   "cat": "wanita",
+   "name": "Moroccan Kaftan Abaya",
+   "price": 99.9,
+   "compare": 144.9,
+   "img": "https://cf.cjdropshipping.com/1623042391703.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1623042392012.jpg",
+    "https://cf.cjdropshipping.com/1623042391714.jpg",
+    "https://cf.cjdropshipping.com/1623042391713.jpg",
+    "https://cf.cjdropshipping.com/1623042391706.jpg",
+    "https://cf.cjdropshipping.com/1623042391705.jpg",
+    "https://cf.cjdropshipping.com/1623042391710.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Beige",
+     "Black",
+     "Purple",
+     "Blue"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Flowing kaftan-style abaya with a front tie. Light and breathable for Eid and every day."
+  },
+  {
+   "id": "cj-1560434452751863808",
+   "cat": "kasut",
+   "name": "Rivet Platform Sneakers",
+   "price": 63.9,
+   "compare": 92.9,
+   "img": "https://cf.cjdropshipping.com/284d38ae-2d41-474a-a3a1-e59831ae6af3.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/6ea42e78-ad5a-424e-a3d7-e9bf9e691b9b.jpg",
+    "https://cf.cjdropshipping.com/c06d7655-9ffb-4267-ae68-a56b91d4e17a.jpg",
+    "https://cf.cjdropshipping.com/cb1a5edf-e3f7-40a6-b4f2-424d2db14da1.jpg",
+    "https://cf.cjdropshipping.com/5fe7915a-4070-4b14-9642-68f6d6f70c2e.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "White",
+     "Black",
+     "Gold",
+     "Rose Gold"
+    ],
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Lace-up platform sneakers with gold rivet details. Comfortable for all-day wear."
+  },
+  {
+   "id": "cj-F3BFDF56-9C4E-4DC8-88C9-CEFB4DA50C68",
+   "cat": "dompet",
+   "name": "Bird Print Long Wallet",
+   "price": 34.9,
+   "compare": 50.9,
+   "img": "https://cf.cjdropshipping.com/15221952/1014845540784.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/15221952/296821468515.jpg",
+    "https://cf.cjdropshipping.com/1621921632542.jpg",
+    "https://cf.cjdropshipping.com/15221952/427448880320.jpg",
+    "https://cf.cjdropshipping.com/1621921632528.jpg",
+    "https://cf.cjdropshipping.com/15221952/206050110327.jpg",
+    "https://cf.cjdropshipping.com/1621921632533.jpg",
+    "https://cf.cjdropshipping.com/15221952/6272882463926.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Pink",
+     "Purple",
+     "Green",
+     "Blue",
+     "Black"
+    ]
+   },
+   "desc": "Long zip wallet with a delicate bird print. Plenty of card slots and a coin pocket."
+  },
+  {
+   "id": "cj-1755132241325330432",
+   "cat": "beg",
+   "name": "Retro Mini Handbag",
+   "price": 75.9,
+   "compare": 110.9,
+   "img": "https://cf.cjdropshipping.com/quick/product/f79f85ce-ca25-4a9f-8a9b-dd46859db025.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/cf78acb5-02c9-4936-89e4-ea186115a247.jpg",
+    "https://cf.cjdropshipping.com/quick/product/fc853b8b-806b-4a0b-9220-a06dbd88bf1c.jpg",
+    "https://cf.cjdropshipping.com/quick/product/05089439-8e2c-4956-a234-baa324b9c053.jpg",
+    "https://cf.cjdropshipping.com/quick/product/59f6912e-49cf-44e8-b0c6-ec52e1ddc3ce.jpg",
+    "https://cf.cjdropshipping.com/quick/product/1cfe667b-4e4e-47d3-96c4-32708cfb1284.jpg",
+    "https://cf.cjdropshipping.com/quick/product/d9d4fa73-c6ee-4491-a8d1-fe988a6b68b4.jpg",
+    "https://cf.cjdropshipping.com/quick/product/63f64e1a-c2cb-4e10-a1ce-090a0f3176af.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Wine Red",
+     "Green",
+     "Black",
+     "Light Blue",
+     "Khaki",
+     "Coffee Brown"
+    ]
+   },
+   "desc": "Compact retro-style handbag with a top handle and crossbody strap. Fits your phone, wallet and essentials."
+  },
+  {
+   "id": "cj-1379605405860237312",
+   "cat": "wanita",
+   "name": "Soft Flowing Open Abaya",
+   "price": 144.9,
+   "compare": 210.9,
+   "img": "https://cf.cjdropshipping.com/1617758232547.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1617758232544.jpg",
+    "https://cf.cjdropshipping.com/1617758232550.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2026/11/13/06/3420eb23-48d8-401a-ad79-f07c6cc2df07.jpg",
+    "https://cf.cjdropshipping.com/1617758281524.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2026/11/13/06/500de437-00cd-4531-a67d-c241bc0f30ec.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2024/03/19/08/54d38593-93cd-4a86-aee9-0168fe02e1a1.jpg",
+    "https://cf.cjdropshipping.com/1617758232553.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "White",
+     "Khaki",
+     "Purple",
+     "Black",
+     "Army Green",
+     "Khaki (2-piece set)",
+     "White (2-piece set)",
+     "Black (2-piece set)"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Soft, flowing open abaya. Choose it on its own or as a set with a matching inner dress."
+  },
+  {
+   "id": "cj-1565884828733034496",
+   "cat": "kasut",
+   "name": "Chain Mesh Slip-On Flats",
+   "price": 83.9,
+   "compare": 121.9,
+   "img": "https://cf.cjdropshipping.com/487b496f-4696-4b29-8162-380c60ce9113.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/ce557549-ea79-405b-8ec1-da572066bdb8.jpg",
+    "https://cf.cjdropshipping.com/5fda84e0-0900-4188-bb0a-ed948e7d11c8.jpg",
+    "https://cf.cjdropshipping.com/da16ff7d-f5f1-432b-afc8-820ab072a3b6.jpg",
+    "https://cf.cjdropshipping.com/0d21c471-4d7c-493a-afd6-528d19e5e7e6.jpg",
+    "https://cf.cjdropshipping.com/cc3ad494-52c1-4f0b-8d0b-b56b277a613b.jpg",
+    "https://cf.cjdropshipping.com/05298964-4061-4249-96b0-707dbb34a9b2.jpg",
+    "https://cf.cjdropshipping.com/8475882f-8c47-44da-ba11-bd65a650b565.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Dark Khaki",
+     "White"
+    ],
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Breathable mesh slip-ons with a chain accent. Light and easy for walking."
+  },
+  {
+   "id": "cj-1400726962955227136",
+   "cat": "dompet",
+   "name": "Animal Print Zip Wallet",
+   "price": 25.9,
+   "compare": 37.9,
+   "img": "https://cf.cjdropshipping.com/1622794243905.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1622794243909.jpg",
+    "https://cf.cjdropshipping.com/1622794243911.jpg",
+    "https://cf.cjdropshipping.com/1622794243910.jpg",
+    "https://cf.cjdropshipping.com/1622794243908.jpg"
+   ],
+   "options": {
+    "Style": [
+     "Style A",
+     "Style B",
+     "Style C"
+    ]
+   },
+   "desc": "Long zip-around wallet in bold animal-print styles with organised card and cash compartments."
+  },
+  {
+   "id": "cj-1689454234045403136",
+   "cat": "beg",
+   "name": "Quilted Chain Bucket Bag",
+   "price": 65.9,
+   "compare": 95.9,
+   "img": "https://cf.cjdropshipping.com/51dd7de7-82f4-4d12-9860-e4f1fda85ac8.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/23b08813-1627-4259-8208-28dd75885356.jpg",
+    "https://cf.cjdropshipping.com/acd9f4ff-33c0-421a-ab71-6fcd3b0123f6.jpg",
+    "https://cf.cjdropshipping.com/13e50d61-6035-48af-a868-f0e4bc1198b3.jpg",
+    "https://cf.cjdropshipping.com/9200385f-7892-4da3-8a58-7ffcb23e07aa.jpg",
+    "https://cf.cjdropshipping.com/1214c165-ad3c-4b56-a76e-b5e7ea9a5fa2.jpg",
+    "https://cf.cjdropshipping.com/1a94cc90-6f2b-47f5-8257-5bbea18e5e4c.jpg",
+    "https://cf.cjdropshipping.com/082d0d93-ecde-4f31-98d5-64fff9cf56ba.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Yellow",
+     "Beige"
+    ]
+   },
+   "desc": "Soft quilted bag on a chain strap. A chic everyday pick that goes with everything."
+  },
+  {
+   "id": "cj-1559103258793357312",
+   "cat": "wanita",
+   "name": "Embroidered Abaya Set",
+   "price": 148.9,
+   "compare": 215.9,
+   "img": "https://cf.cjdropshipping.com/36ece938-4d83-4d5b-8904-a1e7de763262.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/9a129a94-4799-45f9-acd5-e7c0869fb5e1.jpg",
+    "https://cf.cjdropshipping.com/aec82b8e-625a-4d64-8176-4cc86de504af.jpg",
+    "https://cf.cjdropshipping.com/f11fd5fa-bb46-41c4-81af-7cbb243664f2.jpg",
+    "https://cf.cjdropshipping.com/e85cb7ef-4ce9-4273-b3f4-b97accff0edd.jpg",
+    "https://cf.cjdropshipping.com/bfffc4e2-ef42-49d4-a0fb-6139c2622c9a.jpg",
+    "https://cf.cjdropshipping.com/quick/product/deea65ff-bc4b-447b-921e-407e87242647.jpg",
+    "https://cf.cjdropshipping.com/quick/product/9cc43a2e-5ddd-43a2-a784-d3ed17e31cb1.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Stone Grey"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   },
+   "desc": "Stone-grey abaya set with delicate embroidery. Elegant for special occasions."
+  },
+  {
+   "id": "cj-D774D02B-25B1-4700-BE0B-7F073DFB3A19",
+   "cat": "kasut",
+   "name": "Jewelled Stiletto Sandals",
+   "price": 150.9,
+   "compare": 218.9,
+   "img": "https://cf.cjdropshipping.com/2048/3413559113297.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2048/1919684133942.jpg",
+    "https://cf.cjdropshipping.com/2048/1365028612052.jpg",
+    "https://cf.cjdropshipping.com/2048/2991302578557.jpg",
+    "https://cf.cjdropshipping.com/2048/1541610935870.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Silver",
+     "Red",
+     "Black",
+     "Green",
+     "Pink"
+    ],
+    "Size": [
+     "EU 34",
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40"
+    ]
+   },
+   "desc": "Strappy stiletto sandals with jewelled straps. Made for parties and weddings."
+  },
+  {
+   "id": "cj-1430761998244777984",
+   "cat": "dompet",
+   "name": "Leaf Cut-Out Clutch Wallet",
+   "price": 45.9,
+   "compare": 66.9,
+   "img": "https://cf.cjdropshipping.com/686cb878-cab0-42e8-930c-017aa75cacb2.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/163d27bb-6919-420a-a3f2-e44d7bc04465.jpg",
+    "https://cf.cjdropshipping.com/322bc0a8-aba8-46bb-b03e-a9cc9358eeef.jpg",
+    "https://cf.cjdropshipping.com/8ed98876-b5b6-4c89-99c2-e4f00a6730ac.jpg",
+    "https://cf.cjdropshipping.com/2335d820-fce1-4505-acb4-c985f4604251.jpg",
+    "https://cf.cjdropshipping.com/08195f42-cc8e-4b9b-851c-08e735521245.jpg",
+    "https://cf.cjdropshipping.com/292d3c1b-b9c2-4d6d-bc52-c0e410195774.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Pink",
+     "Khaki",
+     "Coffee",
+     "Sky Blue"
+    ]
+   },
+   "desc": "Elegant clutch wallet with a cut-out leaf design and a wrist strap."
+  },
+  {
+   "id": "cj-1401364227796635648",
+   "cat": "beg",
+   "name": "Sweet Zip Tote Bag",
+   "price": 92.9,
+   "compare": 134.9,
+   "img": "https://cf.cjdropshipping.com/1622946174040.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1622946168074.jpg",
+    "https://cf.cjdropshipping.com/1622946168061.jpg",
+    "https://cf.cjdropshipping.com/1622946168057.jpg",
+    "https://cf.cjdropshipping.com/1622946168060.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Red",
+     "Khaki",
+     "Black",
+     "Grey",
+     "Brown"
+    ]
+   },
+   "desc": "Roomy zip-top tote with a shoulder strap. Space for all your daily essentials."
+  },
+  {
+   "id": "cj-336D2828-D965-44D2-8833-B9B4197D89DE",
+   "cat": "wanita",
+   "name": "Long-Sleeve Knit Midi Dress",
+   "price": 120.9,
+   "compare": 175.9,
+   "img": "https://cf.cjdropshipping.com/20200104/1689079247230.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/20200104/1998187449124.jpg",
+    "https://cf.cjdropshipping.com/20200104/1392216862454.jpg",
+    "https://cf.cjdropshipping.com/20200104/10564125687075.jpg",
+    "https://cf.cjdropshipping.com/20200104/526500925154.jpg",
+    "https://cf.cjdropshipping.com/20200104/1656547854549.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Blue",
+     "Black"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   },
+   "desc": "Fitted long-sleeve knit midi dress. Pairs well with a belt and hijab.",
+   "na": [
+    "{\"Colour\":\"Black\",\"Size\":\"XL\"}"
+   ]
+  },
+  {
+   "id": "cj-1673503370403270656",
+   "cat": "kasut",
+   "name": "Chain Platform Loafers",
+   "price": 71.9,
+   "compare": 104.9,
+   "img": "https://cf.cjdropshipping.com/a34a2b42-c848-473f-aa6f-47e1a54dc1a4.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/565b03b9-3929-4944-bc91-48b0ae07d55d.jpg",
+    "https://cf.cjdropshipping.com/e7b03b2b-3432-4465-9e6b-6a735b5b74e6.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "White",
+     "Gold"
+    ],
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Thick-sole loafers with a chain detail. Adds height while staying comfortable."
+  },
+  {
+   "id": "cj-1441235434582708224",
+   "cat": "dompet",
+   "name": "Touch-Screen Phone Wallet Bag",
+   "price": 46.9,
+   "compare": 68.9,
+   "img": "https://cf.cjdropshipping.com/9aa9415d-f250-462f-a8a7-f8c0bc8c1f24.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/42147cb6-8991-42f2-82cb-1f1054593ec8.jpg",
+    "https://cf.cjdropshipping.com/19edccb2-cfbb-4ccc-b63e-bb8d86defd24.jpg",
+    "https://cf.cjdropshipping.com/d59c4869-166d-40b7-80f1-cea725539111.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2023/11/04/10/13cc9ffa-41dd-45f8-a559-84da97f65566.png",
+    "https://cf.cjdropshipping.com/f342a474-bb9d-4cdd-ba22-b3fb2515c233.jpg?bid=2407230910371934300",
+    "https://cf.cjdropshipping.com/84fe9670-efeb-4673-b17b-67a485ca2993.jpg?bid=2407230911041933100",
+    "https://cf.cjdropshipping.com/19edccb2-cfbb-4ccc-b63e-bb8d86defd24.jpg?bid=2407230911081932200"
+   ],
+   "options": {
+    "Colour": [
+     "Yellow",
+     "Green",
+     "Black",
+     "Blue",
+     "Grey",
+     "Brown",
+     "Pink",
+     "Wine Red",
+     "Purple",
+     "Grey 1"
+    ]
+   },
+   "desc": "Crossbody wallet with a clear touch-screen phone window. Cards, cash and phone in one."
+  },
+  {
+   "id": "cj-1463443960637820928",
+   "cat": "beg",
+   "name": "Fruit Green Shoulder Bag",
+   "price": 92.9,
+   "compare": 134.9,
+   "img": "https://cf.cjdropshipping.com/ad9a66f2-1225-47e2-8bfb-01a062f2ae00.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/361bae86-c93c-4e92-a908-4b7d47e376ec.jpg",
+    "https://cf.cjdropshipping.com/2ae27ca5-e895-46ab-a43b-639bcf5a7127.jpg",
+    "https://cf.cjdropshipping.com/6253a25e-f4d1-42d8-8017-a5c3d6df7004.jpg",
+    "https://cf.cjdropshipping.com/2e5873ab-b84b-4bf0-9cdc-1c36d6ad7b99.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Fruit Green"
+    ]
+   },
+   "desc": "Sleek shoulder bag in a fresh fruit-green shade with a subtle textured pattern."
+  },
+  {
+   "id": "cj-8B289428-BFD3-414C-96AF-8CECAFF6BBE0",
+   "cat": "wanita",
+   "name": "Embroidered Abaya Suit",
+   "price": 118.9,
+   "compare": 172.9,
+   "img": "https://cf.cjdropshipping.com/20210119/679229132222.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/20210119/2544513302508.jpg",
+    "https://cf.cjdropshipping.com/20210119/3853067646756.jpg",
+    "https://cf.cjdropshipping.com/20210119/1454493645864.jpg",
+    "https://cf.cjdropshipping.com/20210119/753509984257.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Caramel",
+     "Wine Red"
+    ],
+    "Size": [
+     "M",
+     "L",
+     "XL",
+     "2XL",
+     "3XL",
+     "4XL"
+    ]
+   },
+   "desc": "Abaya suit with embroidered panels. Modest, comfortable and polished."
+  },
+  {
+   "id": "cj-1567400561124200448",
+   "cat": "kasut",
+   "name": "Classic Lace-Up Sneakers",
+   "price": 79.9,
+   "compare": 115.9,
+   "img": "https://cf.cjdropshipping.com/0b896fb8-7f3d-419e-b475-44b8ae3d4878.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/ba8ff953-be4f-4837-be22-b616e7c8029f.jpg",
+    "https://cf.cjdropshipping.com/1f9f72c6-c72b-4429-8545-0032fb485c69.jpg",
+    "https://cf.cjdropshipping.com/28b19c24-6475-4570-91d0-dca2041b44a5.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "White",
+     "Black",
+     "Brown"
+    ],
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Breathable flat sneakers with a clean, classic look."
+  },
+  {
+   "id": "cj-1692727686491279360",
+   "cat": "dompet",
+   "name": "Embroidered Crown Clutch Wallet",
+   "price": 29.9,
+   "compare": 43.9,
+   "img": "https://cf.cjdropshipping.com/quick/product/54fd9a8b-80bf-43ce-a5bf-656c83498124.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/3e19f015-ed18-47bb-93ca-03f539cfcf0e.jpg",
+    "https://cf.cjdropshipping.com/0d4f7df2-2765-43da-8931-fab0e69542b0.jpg",
+    "https://cf.cjdropshipping.com/6c9229df-02dc-47b3-b84d-3763c32d0412.jpg",
+    "https://cf.cjdropshipping.com/quick/product/9f705c36-4607-4a9c-bfd9-3e76611cf802.jpg",
+    "https://cf.cjdropshipping.com/2f10fd6f-8b34-49b6-91be-d7ebf7dac5c9.jpg",
+    "https://cf.cjdropshipping.com/b82955bd-c546-4049-847c-a06ca5f58bb2.jpg",
+    "https://cf.cjdropshipping.com/quick/product/55856e1b-7eae-462c-beea-5a97dc84071b.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Red",
+     "Blue",
+     "Black",
+     "Light Pink",
+     "Cameo Brown"
+    ]
+   },
+   "desc": "Slim zip clutch wallet with quilted crown embroidery."
+  },
+  {
+   "id": "cj-923EB6C9-E6C5-445E-96A5-1F06C9F7E9AA",
+   "cat": "beg",
+   "name": "Woven Straw Handbag",
+   "price": 149.9,
+   "compare": 217.9,
+   "img": "https://cf.cjdropshipping.com/20200622/249258518615.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/20200622/729620925923.jpg",
+    "https://cf.cjdropshipping.com/20200622/207116575185.jpg",
+    "https://cf.cjdropshipping.com/20200622/3371799064587.jpg",
+    "https://cf.cjdropshipping.com/20200622/10091392470604.jpg",
+    "https://cf.cjdropshipping.com/20200622/26254674927576.jpg",
+    "https://cf.cjdropshipping.com/20200622/9200796135224.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Wine Red",
+     "Khaki"
+    ]
+   },
+   "desc": "Woven straw handbag with leather-look handles. A holiday favourite that adds texture to any outfit."
+  },
+  {
+   "id": "cj-1756969097046265856",
+   "cat": "wanita",
+   "name": "Two-Piece Layered Abaya",
+   "price": 175.9,
+   "compare": 255.9,
+   "img": "https://cf.cjdropshipping.com/quick/product/b8ab1332-6c3f-48b5-8916-6d89100e0275.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/edfbd137-bc0d-4587-82ab-71698165a0c8.jpg",
+    "https://cf.cjdropshipping.com/quick/product/2a3dcba2-b3ce-477c-b18e-176c9ea0cf28.jpg",
+    "https://cf.cjdropshipping.com/quick/product/d045e684-4aa5-428c-a10f-788d543d9d19.jpg",
+    "https://cf.cjdropshipping.com/quick/product/0bd74c9a-fde5-4519-a807-e8027af2c5a7.jpg",
+    "https://cf.cjdropshipping.com/quick/product/db7cef77-eeef-4bf5-9342-1af4be552dd4.jpg",
+    "https://cf.cjdropshipping.com/quick/product/4d905f62-a3d3-4a59-a541-40e3ab37b731.jpg",
+    "https://cf.cjdropshipping.com/quick/product/913a9c08-35d6-46af-9217-f0fcd7cfa91d.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Brown"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Long dress with a matching open outer layer for easy, modest layering."
+  },
+  {
+   "id": "cj-1560464500254986240",
+   "cat": "kasut",
+   "name": "Ribbon Lace Platform Sneakers",
+   "price": 71.9,
+   "compare": 104.9,
+   "img": "https://cf.cjdropshipping.com/24c101c6-d7cd-43d0-9734-e347b7289a99.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/6a8cd7d0-a690-4788-bd8f-a092fe420748.jpg",
+    "https://cf.cjdropshipping.com/e6e562f7-1bb8-4bc5-907d-41c430b39a1f.jpg",
+    "https://cf.cjdropshipping.com/96104130-9646-457f-a0a6-7b57303b6d1a.jpg",
+    "https://cf.cjdropshipping.com/9255b75c-6d1b-454e-8eb8-5ced83305d34.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Gold",
+     "Silver",
+     "Rose Gold"
+    ],
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Platform sneakers with satin ribbon laces in metallic finishes."
+  },
+  {
+   "id": "cj-4F615846-D3D5-405B-9263-225D938BDF1E",
+   "cat": "dompet",
+   "name": "Leaf Pattern Long Wallet",
+   "price": 74.9,
+   "compare": 108.9,
+   "img": "https://cf.cjdropshipping.com/20200525/682062239292.jpg",
+   "images": [],
+   "options": {
+    "Colour": [
+     "Pink",
+     "Black",
+     "Apricot",
+     "Blue",
+     "Brown"
+    ]
+   },
+   "desc": "Long wallet with a laser-cut leaf pattern and snap closure. Fits your phone, cards and notes."
+  },
+  {
+   "id": "cj-2501190519441600800",
+   "cat": "beg",
+   "name": "Litchi Grain Bucket Bag",
+   "price": 77.9,
+   "compare": 112.9,
+   "img": "https://oss-cf.cjdropshipping.com/product/2025/06/02/10/8c716cec-8bda-43e5-af10-d719c9c9d0f1.jpg",
+   "images": [
+    "https://oss-cf.cjdropshipping.com/product/2025/06/02/10/7f5147d8-222b-42c2-97ba-608df0b1e204.jpg",
+    "https://cf.cjdropshipping.com/quick/product/8cca78d2-4be6-409d-adf2-2411bd9b1a31.jpg",
+    "https://cf.cjdropshipping.com/quick/product/1501f716-2bfb-4441-bf09-18f4bdfe9e14.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2025/06/02/10/89d558ad-8489-4dcc-ab9c-f866a7212aa2.jpg",
+    "https://cf.cjdropshipping.com/quick/product/64a5dff7-d9bd-4ac4-9630-070d0dd61c68.jpg",
+    "https://oss-cf.cjdropshipping.com/product/2025/06/02/10/e5e9aee9-fc40-436d-a1a3-cb916743cca9.jpg",
+    "https://cf.cjdropshipping.com/quick/product/02fb64e5-6f0a-496d-bf52-328cd1ea01ad.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Beige",
+     "Dusty Pink",
+     "Brown",
+     "Black"
+    ]
+   },
+   "desc": "Large-capacity bucket bag in soft litchi-grain PU with a zip closure."
+  },
+  {
+   "id": "cj-1385095698369875968",
+   "cat": "wanita",
+   "name": "Belted Flare-Sleeve Abaya",
+   "price": 111.9,
+   "compare": 162.9,
+   "img": "https://cf.cjdropshipping.com/1619067216287.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1619067215987.jpg",
+    "https://cf.cjdropshipping.com/1619067216276.jpg",
+    "https://cf.cjdropshipping.com/1619067215990.jpg",
+    "https://cf.cjdropshipping.com/1619067216289.jpg",
+    "https://cf.cjdropshipping.com/1619067215997.jpg",
+    "https://cf.cjdropshipping.com/1619067215992.jpg",
+    "https://cf.cjdropshipping.com/1619067215980.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Dark Red",
+     "Dark Purple",
+     "Pink",
+     "Black",
+     "Grey",
+     "Army Green",
+     "Purple",
+     "Brown"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Long abaya with flared sleeves and a tie belt, in many colours."
+  },
+  {
+   "id": "cj-1530440848499027968",
+   "cat": "kasut",
+   "name": "Ankle Strap Block Heels",
+   "price": 140.9,
+   "compare": 204.9,
+   "img": "https://cf.cjdropshipping.com/ae810b1c-a5f4-43af-b8d1-6b9e2bcd8568.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/8d35c91b-3a71-4d37-835f-71b80c2ac9d6.jpg",
+    "https://cf.cjdropshipping.com/775e7508-4d78-4526-8460-b5e2523e6991.jpg",
+    "https://cf.cjdropshipping.com/17cf8cac-48ba-4193-a7a3-5cba148faa11.jpg",
+    "https://cf.cjdropshipping.com/bf3c44c2-c54c-4433-b1b6-0798e6172af5.jpg",
+    "https://cf.cjdropshipping.com/7e06b1f8-d029-43d9-9ac0-7ab22a37e3f8.jpg",
+    "https://cf.cjdropshipping.com/0bbd371f-7790-4be4-8cb9-4ba9b40738a8.jpg",
+    "https://cf.cjdropshipping.com/2ccab7b0-4eda-42f5-8204-2c10c9c9c7ab.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Red",
+     "Blue",
+     "Black",
+     "White",
+     "Yellow"
+    ],
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43",
+     "EU 44",
+     "EU 45",
+     "EU 46",
+     "EU 47"
+    ]
+   },
+   "desc": "Ankle-strap sandals on a sturdy block heel. Stylish and stable."
+  },
+  {
+   "id": "cj-2407090214331608900",
+   "cat": "dompet",
+   "name": "Plaid Mini Wallet",
+   "price": 36.9,
+   "compare": 53.9,
+   "img": "https://oss-cf.cjdropshipping.com/product/2024/08/29/06/f32f8537-2fcd-4659-856a-bd47454eefac.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/e9062934-0837-4031-8648-c1d2de518e42.jpg",
+    "https://cf.cjdropshipping.com/quick/product/23288bbb-ec69-41d7-9d4d-59f73a69e168.jpg",
+    "https://cf.cjdropshipping.com/quick/product/32fe59e0-1045-46ed-8263-d7e5d61d6a68.jpg",
+    "https://cf.cjdropshipping.com/quick/product/db53d3b6-583a-4754-a154-c76defa12e22.jpg",
+    "https://cf.cjdropshipping.com/quick/product/d073e401-d68c-4809-8e35-ed397718399b.jpg",
+    "https://cf.cjdropshipping.com/quick/product/964547a2-6cd9-4dd1-8dec-c9dc9ab5535f.jpg",
+    "https://cf.cjdropshipping.com/quick/product/8e3fb6f2-5b0f-4ebd-986b-61e42118b63d.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Yellow",
+     "Red",
+     "Green",
+     "Black",
+     "Pink",
+     "Grey",
+     "Orange"
+    ]
+   },
+   "desc": "Compact trifold wallet in soft plaid PU. Small enough for any handbag."
+  },
+  {
+   "id": "cj-1390260104166772736",
+   "cat": "beg",
+   "name": "Round Leather Crossbody Bag",
+   "price": 150.9,
+   "compare": 218.9,
+   "img": "https://cf.cjdropshipping.com/1620298723632.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/1620298723624.jpg",
+    "https://cf.cjdropshipping.com/1620298723629.jpg",
+    "https://cf.cjdropshipping.com/1620298723627.jpg",
+    "https://cf.cjdropshipping.com/1620298723619.jpg",
+    "https://cf.cjdropshipping.com/1620298723609.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black"
+    ]
+   },
+   "desc": "Rounded leather crossbody bag with an adjustable strap. Minimal, sturdy and easy to style."
+  },
+  {
+   "id": "cj-1408664772446130176",
+   "cat": "wanita",
+   "name": "Kaftan Abaya Set",
+   "price": 153.9,
+   "compare": 223.9,
+   "img": "https://cf.cjdropshipping.com/bf20d7e5-44c7-4f0c-9451-73818ebc63dc.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/ba2bd383-01c0-4f28-86c1-1850d6195f4f.jpg",
+    "https://cf.cjdropshipping.com/c821c0e0-1076-4f94-b354-fe70752580a4.jpg",
+    "https://cf.cjdropshipping.com/bbc7e09e-7779-485d-b7ed-4f8528a46601.jpg",
+    "https://cf.cjdropshipping.com/21ab5f39-dcc6-4fcf-9533-4a5da223bac9.jpg",
+    "https://cf.cjdropshipping.com/2f9374b2-05f0-4f5f-a811-80ebe78ae939.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Coffee",
+     "Beige",
+     "Green"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Matching kaftan and inner dress set with a relaxed, graceful fit.",
+   "na": [
+    "{\"Colour\":\"Coffee\",\"Size\":\"S\"}",
+    "{\"Colour\":\"Green\",\"Size\":\"S\"}",
+    "{\"Colour\":\"Green\",\"Size\":\"M\"}"
+   ]
+  },
+  {
+   "id": "cj-1567092974000427008",
+   "cat": "kasut",
+   "name": "Floral Embroidery Sneakers",
+   "price": 83.9,
+   "compare": 121.9,
+   "img": "https://cf.cjdropshipping.com/ec29ff11-25f6-4622-bbd3-c13030ae1805.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/a88c616e-c478-4a3c-872d-21eca929fe65.jpg",
+    "https://cf.cjdropshipping.com/9445c1b2-846f-4de4-a0d4-1e4332c6fd52.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Gold"
+    ],
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43"
+    ]
+   },
+   "desc": "Platform sneakers with embroidered flowers. A pretty everyday pair."
+  },
+  {
+   "id": "cj-F84A3C42-CD46-4027-8AFE-7BCBB2403655",
+   "cat": "dompet",
+   "name": "Long Wallet with Wrist Strap",
+   "price": 44.9,
+   "compare": 65.9,
+   "img": "https://cf.cjdropshipping.com/15281280/1970377538360.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/15281280/3977274636456.jpg",
+    "https://cf.cjdropshipping.com/15281280/1308221509782.jpg",
+    "https://cf.cjdropshipping.com/15281280/10201601768448.jpg",
+    "https://cf.cjdropshipping.com/15281280/1143661405865.jpg",
+    "https://cf.cjdropshipping.com/15281280/1485050932156.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Wine Red",
+     "Black",
+     "Peacock Blue",
+     "Ginger Yellow",
+     "Brown",
+     "Orange"
+    ]
+   },
+   "desc": "Long wallet with a zip coin pocket and wrist strap. Classic and practical."
+  },
+  {
+   "id": "cj-2408190800021613500",
+   "cat": "beg",
+   "name": "Two-Tone Messenger Tote",
+   "price": 139.9,
+   "compare": 202.9,
+   "img": "https://cf.cjdropshipping.com/quick/product/4982534b-382e-4814-aa81-f64684bc3f13.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/66e558b2-6127-43d1-94f1-2dd10d33e4a5.jpg",
+    "https://cf.cjdropshipping.com/quick/product/ce996a01-bcfc-4f01-add3-92ac1d8b86c4.jpg",
+    "https://cf.cjdropshipping.com/quick/product/517a41f0-69e3-4b53-bd49-caedf080a69f.jpg",
+    "https://cf.cjdropshipping.com/quick/product/d58b927c-aaf2-4b1d-9ab2-6cb8eb73951c.jpg",
+    "https://cf.cjdropshipping.com/quick/product/24aa8780-cba0-4d4c-b82b-dafcdc935e27.jpg",
+    "https://cf.cjdropshipping.com/quick/product/cbbcd0c3-4ebd-4781-81fd-f8ff3f143bb5.jpg",
+    "https://cf.cjdropshipping.com/quick/product/ad1080f2-d6ee-485e-97e6-3be83a8a659c.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Khaki",
+     "Wine Red",
+     "Brown",
+     "Light Grey & Brown",
+     "Beige & Blue",
+     "Beige & Brown"
+    ]
+   },
+   "desc": "Structured tote with a long messenger strap and contrast trim. Smart for the office."
+  },
+  {
+   "id": "cj-1410109191993036800",
+   "cat": "wanita",
+   "name": "Satin Kimono Abaya",
+   "price": 134.9,
+   "compare": 195.9,
+   "img": "https://cf.cjdropshipping.com/af848df6-5db0-4320-be03-6e605bbcfa13.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/f8b7707d-ef4a-4b03-a2da-e8d2d1e0d58d.jpg",
+    "https://cf.cjdropshipping.com/c8c340bf-ea7c-4d77-99b7-0e9a37f82323.jpg",
+    "https://cf.cjdropshipping.com/b30dcf6d-0a9c-446c-a96a-57bde7c41634.jpg",
+    "https://cf.cjdropshipping.com/cd63ac13-1e2b-4584-adf6-13a8b49470b6.jpg",
+    "https://cf.cjdropshipping.com/1efed8e7-b820-4a8b-90d9-d9653161471a.jpg",
+    "https://cf.cjdropshipping.com/f73f60bf-3aa6-4755-a638-30f38b7bfefe.jpg",
+    "https://cf.cjdropshipping.com/c075e954-e3df-41ca-9673-8fac8e14c489.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Beige",
+     "Purple",
+     "Pink",
+     "Black",
+     "Fog Blue",
+     "Army Green",
+     "Black (2-piece set)"
+    ],
+    "Size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "desc": "Lightly shimmering satin kimono abaya with a waist tie. Perfect for Raya."
+  },
+  {
+   "id": "cj-CB3BBB51-3906-4A00-9DC7-22F22EEA695E",
+   "cat": "kasut",
+   "name": "Pointed-Toe Pumps",
+   "price": 89.9,
+   "compare": 130.9,
+   "img": "https://cf.cjdropshipping.com/2052/1456386288275.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2052/269453571312.jpg",
+    "https://cf.cjdropshipping.com/2052/1654879827054.jpg",
+    "https://cf.cjdropshipping.com/2052/1258814109556.jpg",
+    "https://cf.cjdropshipping.com/2052/1377477369776.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Wine Red",
+     "White",
+     "Pink",
+     "Grey",
+     "Apricot"
+    ],
+    "Size": [
+     "EU 35",
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42",
+     "EU 43",
+     "EU 44"
+    ]
+   },
+   "desc": "Classic pointed-toe high-heel pumps. Elegant for formal events."
+  },
+  {
+   "id": "cj-C57A753B-E577-4D37-B6D0-0B0DB2442941",
+   "cat": "dompet",
+   "name": "Ring Buckle Mini Wallet",
+   "price": 26.9,
+   "compare": 39.9,
+   "img": "https://cf.cjdropshipping.com/20200103/2057134200781.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/20200212/1731282160800.png",
+    "https://cf.cjdropshipping.com/20200103/2181998476648.jpg",
+    "https://cf.cjdropshipping.com/20200103/218342468439.jpg",
+    "https://cf.cjdropshipping.com/20200103/2759267475240.jpg",
+    "https://cf.cjdropshipping.com/20200103/391547465156.jpg",
+    "https://cf.cjdropshipping.com/20200103/704993014750.jpg",
+    "https://cf.cjdropshipping.com/20200103/552964104326.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Black",
+     "Dark Green",
+     "Sand",
+     "Light Green",
+     "Light Grey",
+     "Light Pink",
+     "Dark Pink"
+    ]
+   },
+   "desc": "Pocket-size wallet with a gold ring buckle. Cards, coins and notes, neatly sorted."
+  },
+  {
+   "id": "cj-1679778261540278272",
+   "cat": "beg",
+   "name": "Textured Bucket Bag",
+   "price": 75.9,
+   "compare": 110.9,
+   "img": "https://cf.cjdropshipping.com/quick/product/3fafd3d2-2d43-4ace-b275-bc3f1a1a2ae3.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/quick/product/f7a29c33-22a6-443d-8011-5bce79539a37.jpg",
+    "https://cf.cjdropshipping.com/quick/product/935a671a-6d6a-4699-93cf-27733df2be59.jpg",
+    "https://cf.cjdropshipping.com/quick/product/6cd8f0a6-891d-4282-9c5e-a76291e8254c.jpg",
+    "https://cf.cjdropshipping.com/quick/product/101e5985-657a-4b8c-982a-b3828b383d1b.jpg",
+    "https://cf.cjdropshipping.com/quick/product/c9519f0c-5e07-4371-a9a8-2bc857ca0412.jpg",
+    "https://cf.cjdropshipping.com/quick/product/f12a5bee-8a96-47ad-8783-244d66271143.jpg",
+    "https://cf.cjdropshipping.com/quick/product/cb637cef-5921-47d0-bbbe-eaf184080d4c.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Brown (D charm)",
+     "Black (D charm)",
+     "Beige (D charm)",
+     "Black",
+     "Red",
+     "Khaki",
+     "Pink"
+    ]
+   },
+   "desc": "Drawstring bucket bag with a charm detail. Compact, but holds more than you'd think."
+  },
+  {
+   "id": "cj-DACC18D1-29C4-4265-827A-A67E67C07BFE",
+   "cat": "wanita",
+   "name": "Tunic & Trousers Abaya Suit",
+   "price": 94.9,
+   "compare": 137.9,
+   "img": "https://cf.cjdropshipping.com/2052/6107013587163.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2052/5246652644296.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Indigo",
+     "Grey",
+     "Green",
+     "Lavender Pink"
+    ],
+    "Size": [
+     "M",
+     "L",
+     "XL",
+     "2XL",
+     "3XL",
+     "4XL"
+    ]
+   },
+   "desc": "Long tunic and trousers set. Modest, comfortable and easy to wear all day."
+  },
+  {
+   "id": "cj-1636575114563571712",
+   "cat": "kasut",
+   "name": "Chain Mesh Walking Shoes",
+   "price": 64.9,
+   "compare": 94.9,
+   "img": "https://cf.cjdropshipping.com/77af8c18-5afa-4832-8d30-9fc411b7d6fd.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/4602dbb6-63dd-4d23-89b9-9b043b87e045.jpg",
+    "https://cf.cjdropshipping.com/26c3b510-d9e1-402b-b995-997a68642ea2.jpg",
+    "https://cf.cjdropshipping.com/cf689f3a-bc8f-42d7-8dda-4bb6c033ffd9.jpg",
+    "https://cf.cjdropshipping.com/f40501f4-10e4-43fa-ad59-42ba2792f6fe.jpg",
+    "https://cf.cjdropshipping.com/f2b7cc52-62e0-4d51-b81f-df921a929690.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Apricot",
+     "White",
+     "Black"
+    ],
+    "Size": [
+     "EU 36",
+     "EU 37",
+     "EU 38",
+     "EU 39",
+     "EU 40",
+     "EU 41",
+     "EU 42"
+    ]
+   },
+   "desc": "Lightweight mesh walking shoes with a chain accent."
+  },
+  {
+   "id": "cj-B7802FC4-3ED3-4F35-BA81-BBE9AFD83E97",
+   "cat": "dompet",
+   "name": "Hollow Pattern Clutch Wallet",
+   "price": 73.9,
+   "compare": 107.9,
+   "img": "https://cf.cjdropshipping.com/1621999827109.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2057/514383544346.jpg",
+    "https://cf.cjdropshipping.com/2057/1562702578586.jpg",
+    "https://cf.cjdropshipping.com/2057/141060567176.jpg",
+    "https://cf.cjdropshipping.com/2057/83843512233.jpg",
+    "https://cf.cjdropshipping.com/2057/847986364580.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Red",
+     "Black",
+     "Green",
+     "Yellow"
+    ]
+   },
+   "desc": "Long zip clutch with a hollow cut-out pattern and multiple card slots."
+  },
+  {
+   "id": "cj-1697460934392303616",
+   "cat": "beg",
+   "name": "Mini Square Bucket Bag",
+   "price": 57.9,
+   "compare": 83.9,
+   "img": "https://cf.cjdropshipping.com/b011bb41-2b0a-469e-bada-acd937797fd7.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/523c8392-68b3-4ef6-af7f-fd91e5625c5b.jpg",
+    "https://cf.cjdropshipping.com/52758d30-1a10-4b8e-a5fe-44e57b39c6fc.jpg",
+    "https://cf.cjdropshipping.com/af767b76-fde0-47a2-a940-878d138b7ce2.jpg",
+    "https://cf.cjdropshipping.com/9690defb-ea02-4963-92c0-564eac88bc86.jpg",
+    "https://cf.cjdropshipping.com/7ce83218-a6b2-408e-ab80-0ffdf6fa8242.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "Green",
+     "Rose Red",
+     "Orange",
+     "Black",
+     "White",
+     "Light Blue"
+    ]
+   },
+   "desc": "Cute mini square bag in bold colours with a top handle and shoulder strap."
+  },
+  {
+   "id": "cj-362FD5F3-08DA-4556-8A8A-04058DE2DD64",
+   "cat": "beg",
+   "name": "Tote & Pouch Set",
+   "price": 65.9,
+   "compare": 95.9,
+   "img": "https://cf.cjdropshipping.com/2043/1501731847008.jpg",
+   "images": [
+    "https://cf.cjdropshipping.com/2043/1599806510837.jpg"
+   ],
+   "options": {
+    "Colour": [
+     "White",
+     "Khaki",
+     "Black",
+     "Pink"
+    ]
+   },
+   "desc": "Simple shoulder tote with a matching zip pouch. Clean lines for everyday use."
+  },
   {
    "id": "cj-1384759434374418432",
    "cat": "wanita",
@@ -55,7 +1278,21 @@
      "2XL"
     ]
    },
-   "desc": "Satin abaya with balloon sleeves and a matching belt. One of our best sellers."
+   "desc": "Satin abaya with balloon sleeves and a matching belt. One of our best sellers.",
+   "usdMin": 10.43,
+   "vid": "1384759435905339392",
+   "weight": 555.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.52,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 8.75,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:09"
   },
   {
    "id": "cj-6CFE2CFC-2399-44C7-A0D3-5569B976E423",
@@ -82,7 +1319,21 @@
      "3XL"
     ]
    },
-   "desc": "Open-front cardigan-style abaya with contrast trim. Layer it over a dress or trousers."
+   "desc": "Open-front cardigan-style abaya with contrast trim. Layer it over a dress or trousers.",
+   "usdMin": 7.96,
+   "vid": "BEDB73C5-068E-4F61-ADF5-C0ED643AC026",
+   "weight": 376.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.62,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:09"
   },
   {
    "id": "cj-780F6C28-5BD9-4071-B454-351DFFA8AED6",
@@ -113,7 +1364,21 @@
      "5XL"
     ]
    },
-   "desc": "Floor-length abaya with delicate embroidery across the chest. Comfortable for every day, lovely for occasions."
+   "desc": "Floor-length abaya with delicate embroidery across the chest. Comfortable for every day, lovely for occasions.",
+   "usdMin": 6.85,
+   "vid": "19ED1514-990B-453B-BEC7-A90C6CE94CFD",
+   "weight": 360.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.53,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:09"
   },
   {
    "id": "cj-1380757935394787328",
@@ -142,7 +1407,21 @@
      "XL"
     ]
    },
-   "desc": "A-line maxi dress in a softly draping fabric. Easy to style with a pastel hijab."
+   "desc": "A-line maxi dress in a softly draping fabric. Easy to style with a pastel hijab.",
+   "usdMin": 5.84,
+   "vid": "1380757936925708288",
+   "weight": 460.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.04,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-1384757847102984192",
@@ -172,7 +1451,21 @@
      "2XL"
     ]
    },
-   "desc": "Satin dress with balloon sleeves and a ruffled hem. Cheerful and graceful."
+   "desc": "Satin dress with balloon sleeves and a ruffled hem. Cheerful and graceful.",
+   "usdMin": 12.12,
+   "vid": "1384757848487104512",
+   "weight": 440.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.94,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-1645050055981797376",
@@ -201,7 +1494,21 @@
      "2XL"
     ]
    },
-   "desc": "Royal blue abaya with gold embroidery on the sleeves and chest. An elegant pick for Raya and celebrations."
+   "desc": "Royal blue abaya with gold embroidery on the sleeves and chest. An elegant pick for Raya and celebrations.",
+   "usdMin": 14.93,
+   "vid": "1645050056006963200",
+   "weight": 720.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 5.36,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 10.55,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-1775073120517361664",
@@ -232,7 +1539,21 @@
      "XXL"
     ]
    },
-   "desc": "Relaxed kaftan with gold embroidery. Comfortable, modest and luxurious."
+   "desc": "Relaxed kaftan with gold embroidery. Comfortable, modest and luxurious.",
+   "usdMin": 14.1,
+   "vid": "1775073120588664832",
+   "weight": 390.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.68,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-1912462726910201858",
@@ -260,7 +1581,21 @@
      "3XL"
     ]
    },
-   "desc": "Soft denim shirt in a relaxed fit. A wardrobe essential."
+   "desc": "Soft denim shirt in a relaxed fit. A wardrobe essential.",
+   "usdMin": 5.64,
+   "vid": "1912462726964727810",
+   "weight": 340.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.43,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-2509280841061629500",
@@ -286,7 +1621,21 @@
      "XL"
     ]
    },
-   "desc": "Softly lustrous satin dress with a belt. A feminine floor-length cut."
+   "desc": "Softly lustrous satin dress with a belt. A feminine floor-length cut.",
+   "usdMin": 9.62,
+   "vid": "2509280841061629700",
+   "weight": 320.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.33,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-2608181359581612500",
@@ -324,7 +1673,21 @@
      "5XL"
     ]
    },
-   "desc": "V-neck blouse with decorative buttons and balloon sleeves. Relaxed yet polished."
+   "desc": "V-neck blouse with decorative buttons and balloon sleeves. Relaxed yet polished.",
+   "usdMin": 5.09,
+   "vid": "2608181359581613500",
+   "weight": 320.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.33,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-2511110441431619400",
@@ -351,7 +1714,21 @@
      "XL"
     ]
    },
-   "desc": "Long-sleeve flared dress with a small V collar. Smart for the office or an event."
+   "desc": "Long-sleeve flared dress with a small V collar. Smart for the office or an event.",
+   "usdMin": 11.11,
+   "vid": "2511110441431619600",
+   "weight": 495.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.22,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-2511250821231600000",
@@ -378,7 +1755,21 @@
      "XXL"
     ]
    },
-   "desc": "Cream lace blouse with pearl buttons. Soft and classic."
+   "desc": "Cream lace blouse with pearl buttons. Soft and classic.",
+   "usdMin": 10.78,
+   "vid": "2511250821231600200",
+   "weight": 230.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.87,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:10"
   },
   {
    "id": "cj-2505240225091618200",
@@ -396,7 +1787,21 @@
      "XL"
     ]
    },
-   "desc": "An elegant dress for dinners and receptions. Graceful cut with a beautiful drape."
+   "desc": "An elegant dress for dinners and receptions. Graceful cut with a beautiful drape.",
+   "usdMin": 21.23,
+   "vid": "2505240225091618400",
+   "weight": 710.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 5.31,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 10.55,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-2411260740131617800",
@@ -411,7 +1816,21 @@
      "Free Size"
     ]
    },
-   "desc": "Lightweight lace blouse with batwing sleeves. Pairs well with jeans, skirts or layered looks."
+   "desc": "Lightweight lace blouse with batwing sleeves. Pairs well with jeans, skirts or layered looks.",
+   "usdMin": 4.14,
+   "vid": "2411260740131618000",
+   "weight": 190.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.67,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 5.16,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-striped-polo",
@@ -456,7 +1875,21 @@
      "Dark Brown"
     ]
    },
-   "desc": "Roomy tote that fits a laptop and work essentials. An easy-to-match caramel shade."
+   "desc": "Roomy tote that fits a laptop and work essentials. An easy-to-match caramel shade.",
+   "usdMin": 3.19,
+   "vid": "1381499673163993088",
+   "weight": 369.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.57,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-EE9858BD-2F01-438E-9FEC-9D19EB0085EE",
@@ -485,7 +1918,21 @@
      "Light Grey"
     ]
    },
-   "desc": "Structured handbag with a detachable shoulder strap and pom-pom charm."
+   "desc": "Structured handbag with a detachable shoulder strap and pom-pom charm.",
+   "usdMin": 3.12,
+   "vid": "0089ABD5-B282-4333-B93C-644C979F5EA1",
+   "weight": 390.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.68,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-1658338665216614400",
@@ -505,7 +1952,21 @@
      "Style 5"
     ]
    },
-   "desc": "Printed bucket bag with a wide modern strap. Fits your daily essentials."
+   "desc": "Printed bucket bag with a wide modern strap. Fits your daily essentials.",
+   "usdMin": 5.91,
+   "vid": "1658338665237585920",
+   "weight": 570.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.6,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 8.75,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-1401853411808382976",
@@ -528,7 +1989,21 @@
      "Black"
     ]
    },
-   "desc": "Quilted sling bag with a chain strap. Perfect for events and days out."
+   "desc": "Quilted sling bag with a chain strap. Perfect for events and days out.",
+   "usdMin": 5.55,
+   "vid": "1401853413221863424",
+   "weight": 650.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 5.0,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 9.64,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-136EA719-B157-427E-84BA-F124076D203D",
@@ -555,7 +2030,21 @@
      "Brown"
     ]
    },
-   "desc": "Small saddle bag in tan. Light and cute to take anywhere."
+   "desc": "Small saddle bag in tan. Light and cute to take anywhere.",
+   "usdMin": 1.06,
+   "vid": "20210A00-E037-4E24-BDA2-3B86653706D7",
+   "weight": 200.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.72,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 5.16,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-0B87C68C-9C41-494C-ACF2-7A054D522F51",
@@ -583,7 +2072,21 @@
      "S"
     ]
    },
-   "desc": "PU leather bucket bag with a sling strap. Vintage style."
+   "desc": "PU leather bucket bag with a sling strap. Vintage style.",
+   "usdMin": 4.86,
+   "vid": "32CFCDD6-00BF-4260-A715-4E08EFE04D64",
+   "weight": 500.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.25,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-A460111B-0496-4D6C-BC86-958C87A81C71",
@@ -611,7 +2114,21 @@
      "Navy"
     ]
    },
-   "desc": "Structured rose-coloured handbag with gold metal details."
+   "desc": "Structured rose-coloured handbag with gold metal details.",
+   "usdMin": 7.78,
+   "vid": "160B12F9-869C-4C6C-8D6E-C72E1EFAF6EC",
+   "weight": 900.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 6.27,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 11.44,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-2506210812241619900",
@@ -635,7 +2152,21 @@
      "Black"
     ]
    },
-   "desc": "Glossy PU leather Boston bag in a rich wine red."
+   "desc": "Glossy PU leather Boston bag in a rich wine red.",
+   "usdMin": 5.14,
+   "vid": "2506210812251610100",
+   "weight": 520.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.34,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 8.75,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:11"
   },
   {
    "id": "cj-2610060321051628200",
@@ -665,7 +2196,21 @@
      "Black & White"
     ]
    },
-   "desc": "Grey croc-textured handbag. Looks luxurious and professional."
+   "desc": "Grey croc-textured handbag. Looks luxurious and professional.",
+   "usdMin": 9.2,
+   "vid": "2610060321051629100",
+   "weight": 880.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 6.18,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 11.44,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-2512310256181638000",
@@ -695,7 +2240,21 @@
      "Green"
     ]
    },
-   "desc": "Two-tone handbag set with a matching small purse. Great value."
+   "desc": "Two-tone handbag set with a matching small purse. Great value.",
+   "usdMin": 5.97,
+   "vid": "2512310256181638200",
+   "weight": 920.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 6.38,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 12.34,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-FCC62DBF-994A-402D-9746-FA9C8F26939E",
@@ -734,7 +2293,21 @@
      "EU 44"
     ]
    },
-   "desc": "Breathable mesh sneakers, incredibly light. Our best-selling shoe for long walks."
+   "desc": "Breathable mesh sneakers, incredibly light. Our best-selling shoe for long walks.",
+   "usdMin": 5.41,
+   "vid": "6B37480E-F49E-41CE-A124-F0847B59C670",
+   "weight": 330.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.38,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1379994066166616064",
@@ -768,7 +2341,21 @@
      "EU 43"
     ]
    },
-   "desc": "Flats decorated with sparkling beads. Perfect for events and Raya."
+   "desc": "Flats decorated with sparkling beads. Perfect for events and Raya.",
+   "usdMin": 4.37,
+   "vid": "1379994068024692736",
+   "weight": 610.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 4.8,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 9.64,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1570586142192848896",
@@ -801,7 +2388,21 @@
      "EU 43"
     ]
    },
-   "desc": "Chunky-sole sneakers with a wave pattern. Adds height in comfort."
+   "desc": "Chunky-sole sneakers with a wave pattern. Adds height in comfort.",
+   "usdMin": 7.88,
+   "vid": "1570586142255763456",
+   "weight": 1136.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 7.47,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 14.14,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1396743773450539008",
@@ -836,7 +2437,21 @@
      "EU 43"
     ]
    },
-   "desc": "Cushioned sandals with velcro straps. Comfortable for every day."
+   "desc": "Cushioned sandals with velcro straps. Comfortable for every day.",
+   "usdMin": 7.86,
+   "vid": "1396743774767550464",
+   "weight": 400.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.73,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1603271079639273472",
@@ -868,7 +2483,21 @@
      "EU 43"
     ]
    },
-   "desc": "Cream sneakers with gold accents. Look great with an abaya or trousers."
+   "desc": "Cream sneakers with gold accents. Look great with an abaya or trousers.",
+   "usdMin": 7.06,
+   "vid": "1603271079681216512",
+   "weight": 340.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.43,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1400710536244629504",
@@ -902,7 +2531,21 @@
      "EU 43"
     ]
    },
-   "desc": "Colourful striped cross-strap slides. Casual and comfy."
+   "desc": "Colourful striped cross-strap slides. Casual and comfy.",
+   "usdMin": 4.77,
+   "vid": "1400710537658109952",
+   "weight": 450.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.99,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-C0DB7991-4DA1-4495-9443-61F0C09B4465",
@@ -936,7 +2579,21 @@
      "EU 40"
     ]
    },
-   "desc": "White sneakers with soft pink accents. Light and cheerful."
+   "desc": "White sneakers with soft pink accents. Light and cheerful.",
+   "usdMin": 5.3,
+   "vid": "0A59A235-61DE-47E1-8EEC-5FF69897F81B",
+   "weight": 396.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.71,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1392097608209666048",
@@ -969,7 +2626,21 @@
      "EU 42"
     ]
    },
-   "desc": "Suede flats with a small bow. Classic and soft on the feet."
+   "desc": "Suede flats with a small bow. Classic and soft on the feet.",
+   "usdMin": 6.28,
+   "vid": "1392097609627340800",
+   "weight": 400.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.73,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-1561900968571719680",
@@ -1014,7 +2685,21 @@
      "EU 44"
     ]
    },
-   "desc": "Soft leather loafers with rubber soles. Comfortable all day long."
+   "desc": "Soft leather loafers with rubber soles. Comfortable all day long.",
+   "usdMin": 6.63,
+   "vid": "1561900968601079808",
+   "weight": 400.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.73,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:12"
   },
   {
    "id": "cj-2511290148571636500",
@@ -1043,7 +2728,21 @@
      "EU 40"
     ]
    },
-   "desc": "Black loafers with a metal buckle. Smart for the office."
+   "desc": "Black loafers with a metal buckle. Smart for the office.",
+   "usdMin": 4.24,
+   "vid": "2511290148571636700",
+   "weight": 750.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 5.52,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 10.55,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-C3E6F7E9-F1E6-4CE8-BDB3-971F25CEEB93",
@@ -1076,7 +2775,21 @@
     "{\"Colour\":\"Grey\",\"Size\":\"66cm\"}",
     "{\"Colour\":\"Grey\",\"Size\":\"73cm\"}",
     "{\"Colour\":\"Grey\",\"Size\":\"90cm\"}"
-   ]
+   ],
+   "usdMin": 6.62,
+   "vid": "0A339024-EAFB-4A02-A1DF-6883A24BFD58",
+   "weight": 380.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.64,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1384011189276774400",
@@ -1104,7 +2817,21 @@
      "110cm"
     ]
    },
-   "desc": "Blazer, shirt and trousers with a bow tie. Dapper for special occasions."
+   "desc": "Blazer, shirt and trousers with a bow tie. Dapper for special occasions.",
+   "usdMin": 4.7,
+   "vid": "1384011190597980160",
+   "weight": 260.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.03,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1358754607580450816",
@@ -1143,7 +2870,21 @@
      "110cm"
     ]
    },
-   "desc": "Soft cotton pyjama set with a cactus print for little ones."
+   "desc": "Soft cotton pyjama set with a cactus print for little ones.",
+   "usdMin": 1.9,
+   "vid": "1358754607723057152",
+   "weight": 210.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.77,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1427459775108616192",
@@ -1170,7 +2911,21 @@
      "90cm"
     ]
    },
-   "desc": "Soft romper in a neutral shade, suitable for baby boys and girls."
+   "desc": "Soft romper in a neutral shade, suitable for baby boys and girls.",
+   "usdMin": 5.54,
+   "vid": "1427459777604227072",
+   "weight": 240.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.92,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1365609602070220800",
@@ -1196,7 +2951,21 @@
      "100cm"
     ]
    },
-   "desc": "Floral dress with a ribbon and a matching hat. Adorable for photos."
+   "desc": "Floral dress with a ribbon and a matching hat. Adorable for photos.",
+   "usdMin": 5.19,
+   "vid": "1365609603399815168",
+   "weight": 230.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.87,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-195A6AA6-8ABB-47DC-B2AB-03C85C2D6393",
@@ -1247,7 +3016,21 @@
     "{\"Colour\":\"Purple\",\"Size\":\"160cm\"}",
     "{\"Colour\":\"Sky Blue\",\"Size\":\"160cm\"}",
     "{\"Colour\":\"Wine Red\",\"Size\":\"160cm\"}"
-   ]
+   ],
+   "usdMin": 8.07,
+   "vid": "01861BF1-4A85-4530-9606-8C0FEADA4872",
+   "weight": 420.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.84,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 7.85,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1648508598328242176",
@@ -1291,7 +3074,21 @@
      "130cm"
     ]
    },
-   "desc": "Shirt, vest and striped trousers set. Smart for Raya and family events."
+   "desc": "Shirt, vest and striped trousers set. Smart for Raya and family events.",
+   "usdMin": 8.41,
+   "vid": "2506230850151604900",
+   "weight": 370.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.59,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1390953059424800768",
@@ -1320,7 +3117,21 @@
      "90cm"
     ]
    },
-   "desc": "Polka dot romper with a ribbon headband. Adorable for photos."
+   "desc": "Polka dot romper with a ribbon headband. Adorable for photos.",
+   "usdMin": 9.07,
+   "vid": "1390953060863447040",
+   "weight": 250.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.98,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-F45DE7F8-0B46-4CA4-AC12-FF0DCB39CFDB",
@@ -1347,7 +3158,21 @@
      "160cm"
     ]
    },
-   "desc": "Full tutu dress with floral details. A party favourite for little ones."
+   "desc": "Full tutu dress with floral details. A party favourite for little ones.",
+   "usdMin": 8.68,
+   "vid": "0752D33E-7B20-443F-8808-54753734CF78",
+   "weight": 350.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 3.48,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.96,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-2602241131441634900",
@@ -1376,7 +3201,21 @@
      "130cm"
     ]
    },
-   "desc": "Polo top and shorts set. Comfortable for play."
+   "desc": "Polo top and shorts set. Comfortable for play.",
+   "usdMin": 3.19,
+   "vid": "2602241131441635300",
+   "weight": 200.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.72,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 5.16,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:13"
   },
   {
    "id": "cj-1661661683774926848",
@@ -1409,7 +3248,21 @@
      "140cm"
     ]
    },
-   "desc": "Soft-fabric pyjama set with a cute print."
+   "desc": "Soft-fabric pyjama set with a cute print.",
+   "usdMin": 4.08,
+   "vid": "1661661683867201536",
+   "weight": 220.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.82,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:14"
   },
   {
    "id": "cj-1410102635155034112",
@@ -1439,7 +3292,21 @@
      "140cm"
     ]
    },
-   "desc": "Simple, comfortable polka dot dress for every day."
+   "desc": "Simple, comfortable polka dot dress for every day.",
+   "usdMin": 3.93,
+   "vid": "1410102636627234816",
+   "weight": 230.0,
+   "shipCheap": {
+    "name": "CJPacket Asia Liquid Line",
+    "usd": 2.87,
+    "days": "15-30"
+   },
+   "shipFast": {
+    "name": "CJPacket Asia Sensitive",
+    "usd": 6.05,
+    "days": "4-5"
+   },
+   "checked": "2026-12-01 20:14"
   }
  ],
  "hero": "cj-1384759434374418432"
