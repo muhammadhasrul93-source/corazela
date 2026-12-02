@@ -6,8 +6,8 @@
  *  2. Project Settings > Script Properties, tambah:
  *       STRIPE_SK    = restricted key Stripe (rk_live_...) dengan kebenaran
  *                      "Checkout Sessions: Write" sahaja. (Dashboard > Developers > API keys > Create restricted key)
- *       SITE_URL     = https://corazela.my/        (alamat kedai, berakhir dengan /)
- *       OWNER_EMAIL  = emel untuk terima notifikasi pesanan
+ *     (pilihan) SITE_URL  = lalai https://corazela.com.my/
+ *     (pilihan) OWNER_EMAIL = lalai emel akaun Google pemilik skrip
  *     (pilihan) TG_TOKEN + TG_CHAT = hantar notifikasi ke Telegram
  *  3. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
  *  4. Salin URL ".../exec" ke config.js -> checkoutUrl.
@@ -22,7 +22,13 @@ var NEGERI = ['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Pe
   'Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Putrajaya','Sabah','Sarawak','W.P. Labuan'];
 var HEAD = ['Masa', 'No. Pesanan', 'Status', 'Nama', 'Telefon', 'Emel', 'Alamat', 'Barang', 'Jumlah (RM)', 'Stripe Session', 'Nota'];
 
-function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
+var DEFAULTS = { SITE_URL: 'https://corazela.com.my/' };
+function prop_(k) {
+  var v = PropertiesService.getScriptProperties().getProperty(k);
+  if (v) return v;
+  if (k === 'OWNER_EMAIL') return Session.getEffectiveUser().getEmail();   // pemilik skrip
+  return DEFAULTS[k] || '';
+}
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function clip_(s, n) { return String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim().slice(0, n); }
 
